@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>IP GLOBAL CAMERA SECURITY • Premium Surveillance</title>
+    <title>Admin • IP GLOBAL CAMERA SECURITY</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -11,404 +11,891 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Poppins:wght@500;600&amp;display=swap');
         
-        :root { --primary: #06b67f; }
-        
         body { font-family: 'Inter', system_ui, sans-serif; }
         .font-display { font-family: 'Poppins', 'Inter', sans-serif; font-weight: 600; }
-
-        .premium-card {
-            transition: all 0.4s cubic-bezier(0.23, 1.0, 0.32, 1);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-        }
-        .premium-card:hover {
-            transform: translateY(-10px) scale(1.005);
-            box-shadow: 0 30px 70px -15px rgb(0 0 0 / 0.4);
-        }
-
-        .section-header { font-size: 1.25rem; letter-spacing: -.03em; font-weight: 700; }
-
-        .camera-card { overflow: hidden; border-radius: 20px; background: #18181b; border: 1px solid #27272a; }
-        .camera-card img { transition: transform 0.7s cubic-bezier(0.23, 1.0, 0.32, 1); }
-        .camera-card:hover img { transform: scale(1.06); }
-
-        .modal { animation: modalPopIn 0.28s cubic-bezier(0.23, 1.0, 0.32, 1); }
-        @keyframes modalPopIn {
-            from { opacity: 0; transform: translateY(50px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .product-image { aspect-ratio: 16 / 9.5; object-fit: cover; background: #111; }
-
-        .tilt-card { transition: transform 0.1s ease-out; will-change: transform; }
-
-        .premium-input {
-            background: #18181b; border: 1px solid #3f3f46; transition: all 0.2s ease;
-        }
-        .premium-input:focus {
-            border-color: #06b67f; box-shadow: 0 0 0 3px rgba(6, 182, 127, 0.12); outline: none;
-        }
-
-        .security-gradient { background: linear-gradient(145deg, #18181b 0%, #27272a 100%); }
-
-        .auto-scroll-container { scrollbar-width: none; }
-        .auto-scroll-container::-webkit-scrollbar { display: none; }
-
-        .app-container {
-            max-width: 460px; margin: 0 auto; min-height: 100dvh;
-            box-shadow: 0 0 0 1px #27272a; background: #09090b;
-        }
-        @media (min-width: 768px) {
-            .app-container { max-width: 100%; box-shadow: none; border: none; }
-        }
-
-        .segmented-control { background: #18181b; border: 1px solid #27272a; }
-        .segment-btn { transition: all 0.2s cubic-bezier(0.23, 1.0, 0.32, 1); }
-        .segment-btn.active { background: #06b67f; color: white; box-shadow: 0 4px 12px -2px rgb(6 182 127 / 0.4); }
-
-        .search-input {
-            background: #18181b; border: 1px solid #3f3f46;
-        }
-        .search-input:focus {
-            border-color: #06b67f; box-shadow: 0 0 0 3px rgba(6, 182, 127, 0.1);
-        }
-
-        .gallery-modal { animation: fadeInScale 0.2s ease; }
-        @keyframes fadeInScale { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
-
-        .zoom-container { overflow: hidden; }
-        .zoom-image { transition: transform 0.2s ease; cursor: zoom-in; }
-        .zoom-image.zoomed { cursor: zoom-out; }
-
-        .skeleton {
-            background: linear-gradient(90deg, #27272a 25%, #3f3f46 50%, #27272a 75%);
-            background-size: 200% 100%;
-            animation: loading 1.5s infinite linear;
-        }
-        @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+        
+        .admin-header {
+            background: linear-gradient(to right, #18181b, #27272a);
         }
         
-        .professional-btn {
-            transition: all 0.2s cubic-bezier(0.23, 1.0, 0.32, 1);
+        .nav-tab {
+            transition: all 0.2s ease;
+            position: relative;
+            font-size: 0.875rem;
         }
-        .professional-btn:active {
-            transform: scale(0.985);
+        
+        @media (max-width: 640px) {
+            .nav-tab {
+                padding-left: 0.875rem;
+                padding-right: 0.875rem;
+                font-size: 0.75rem;
+                padding-top: 0.5rem;
+                padding-bottom: 0.5rem;
+            }
+            .admin-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .section-card {
+                border-radius: 1.25rem;
+            }
+            .premium-input {
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                font-size: 0.875rem;
+            }
+            .stat-card {
+                padding: 1rem;
+            }
+            .font-display {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-tab {
+                font-size: 0.7rem;
+            }
+        }
+        
+        .nav-tab.active {
+            color: #06b67f;
+            border-bottom: 3px solid #06b67f;
+        }
+        
+        .section-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+        }
+        
+        .premium-input {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            transition: all .2s ease;
+        }
+        
+        .premium-input:focus {
+            border-color: #06b67f;
+            box-shadow: 0 0 0 3px rgba(6, 182, 127, 0.1);
+            outline: none;
+        }
+        
+        .data-table {
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+        
+        .product-row {
+            transition: all 0.2s ease;
+        }
+        
+        .product-row:hover {
+            background: #27272a;
+        }
+        
+        .modal {
+            animation: adminModalIn 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        @keyframes adminModalIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .stat-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+        }
+        
+        .image-preview {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #3f3f46;
+        }
+        
+        .mini-image {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .admin-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .login-card {
+            background: #18181b;
+            border: 1px solid #27272a;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .bill-warning {
+            background: linear-gradient(135deg, #3f1f1f, #450a0a);
+            border: 1px solid #7f1d1d;
+        }
+        
+        .pending-loading {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .nav-tab {
+            white-space: nowrap;
+        }
+        
+        @media (max-height: 500px) and (orientation: landscape) {
+            .login-card, .section-card {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+            .font-display {
+                font-size: 1.35rem !important;
+            }
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-200">
-    <div class="app-container mx-auto min-h-screen relative overflow-hidden">
-        
-        <!-- Header (No status bar) -->
-        <div class="sticky top-0 z-50 bg-zinc-950/95 backdrop-blur-2xl border-b border-zinc-800">
-            <div class="px-5 pt-4 pb-3 flex items-center justify-between">
-                <div class="flex items-center gap-x-3">
-                    <div class="w-10 h-10 rounded-2xl overflow-hidden border border-zinc-700">
-                        <img src="https://i.ibb.co/RLJq8Bf/IMG-20260619-165257-293.png" alt="IP GLOBAL Logo" class="w-full h-full object-cover">
-                    </div>
-                    <div>
-                        <div class="font-display text-[21px] tracking-tighter font-semibold">IP GLOBAL</div>
-                        <div class="text-[9px] text-emerald-400 -mt-1 tracking-[1.5px]">CAMERA SECURITY</div>
-                    </div>
+    
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-6 sm:py-8">
+        <div class="w-full max-w-md px-1">
+            <div class="flex flex-col items-center mb-6 sm:mb-8">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl overflow-hidden border border-zinc-700 mb-3 sm:mb-4 shadow-xl">
+                    <img src="https://i.ibb.co/RLJq8Bf/IMG-20260619-165257-293.png" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                <div class="font-display text-3xl sm:text-4xl tracking-tighter">IP GLOBAL</div>
+                <div class="text-emerald-400 text-xs tracking-[3px] mt-1">ADMIN DASHBOARD • v2.3</div>
+            </div>
+            
+            <div class="login-card rounded-3xl p-6 sm:p-8">
+                <div class="text-center mb-5 sm:mb-6">
+                    <div class="font-display text-xl sm:text-2xl">Welcome Back, Operator</div>
+                    <div class="text-xs text-zinc-400 mt-1">Single session login • Auto-login enabled</div>
                 </div>
                 
-                <!-- Top Trace Order Button -->
-                <div class="flex items-center gap-x-2">
-                    <button onclick="openTraceModal()" 
-                            class="flex items-center gap-x-1.5 px-3.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 active:bg-zinc-950 transition-colors text-xs font-medium rounded-3xl border border-zinc-700 professional-btn">
-                        <i class="fa-solid fa-search-location text-emerald-400"></i>
-                        <span class="hidden sm:inline">Trace Order</span>
+                <div class="space-y-4 sm:space-y-5">
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">OPERATOR DISPLAY NAME</label>
+                        <input id="login-operator-name" type="text" placeholder="e.g. Hamza Khan or any name" 
+                               class="premium-input w-full px-4 py-3 sm:py-3.5 rounded-2xl text-sm">
+                        <div class="text-[10px] text-zinc-500 mt-1">This name appears in payment requests &amp; history</div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">USERNAME</label>
+                        <input id="login-username" type="text" value="Hamza@07778" 
+                               class="premium-input w-full px-4 py-3 sm:py-3.5 rounded-2xl text-sm font-mono" readonly>
+                    </div>
+                    
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">PASSWORD</label>
+                        <div class="relative">
+                            <input id="login-password" type="password" placeholder="Enter password" 
+                                   class="premium-input w-full px-4 py-3 sm:py-3.5 rounded-2xl text-sm pr-12">
+                            <button type="button" onclick="togglePasswordVisibility()" 
+                                    class="absolute right-4 top-4 text-zinc-400 hover:text-white">
+                                <i class="fa-solid fa-eye" id="password-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button onclick="performLogin()" 
+                            class="w-full py-3.5 sm:py-4 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition-all rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2 shadow-lg shadow-emerald-500/30">
+                        <i class="fa-solid fa-sign-in-alt"></i>
+                        <span>LOGIN TO DASHBOARD</span>
                     </button>
                     
-                    <div onclick="refreshLocation()" class="flex items-center gap-x-2 bg-zinc-900 hover:bg-zinc-800 px-3 py-1.5 rounded-3xl border border-zinc-800 cursor-pointer">
-                        <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                        <div class="text-right"><div id="location-text" class="text-xs font-medium tracking-tight">Detecting...</div></div>
-                        <i class="fa-solid fa-location-arrow text-emerald-400 ml-1 text-sm"></i>
+                    <div class="text-center text-xs text-zinc-500 pt-1">
+                        Only one active session allowed.<br>
+                        Auto-login on next visit if server is online.
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="px-5 pt-4">
-            <div class="relative">
-                <input id="search-input" type="text" placeholder="Search cameras by name or model..." 
-                       oninput="filterProducts()" 
-                       class="search-input w-full pl-11 pr-4 py-3.5 rounded-3xl text-sm placeholder:text-zinc-500 border border-zinc-700">
-                <i class="fa-solid fa-search absolute left-4 top-4 text-zinc-400"></i>
+            
+            <div class="text-center mt-5 text-xs text-zinc-500">
+                Secure • Firebase Protected • Mobile Optimized
             </div>
         </div>
-
-        <!-- Top Segmented Control -->
-        <div class="px-5 pt-4">
-            <div class="segmented-control flex rounded-3xl p-1">
-                <div onclick="switchView('buy')" id="view-buy"
-                     class="segment-btn active flex-1 text-center py-[10px] text-sm font-semibold rounded-[20px] cursor-pointer">
-                    Buy Camera
-                </div>
-                <div onclick="switchView('installment')" id="view-installment"
-                     class="segment-btn flex-1 text-center py-[10px] text-sm font-semibold rounded-[20px] cursor-pointer text-zinc-400">
-                    Installment Camera
-                </div>
-            </div>
-        </div>
-
-        <!-- Hero -->
-        <div class="px-5 pt-5 pb-3">
-            <div class="security-gradient rounded-3xl p-6 border border-zinc-800">
-                <div class="flex justify-between items-start">
-                    <div class="max-w-[210px]">
-                        <div class="uppercase tracking-[2.5px] text-emerald-400 text-[10px] font-semibold mb-1">EST. 2018 • PAKISTAN</div>
-                        <h1 class="font-display text-[29px] leading-[1.05] tracking-[-1.5px]">Premium<br>Surveillance<br>Solutions</h1>
-                        <p class="mt-3 text-sm text-zinc-400">Trusted by 850+ homes &amp; businesses</p>
+    </div>
+    
+    <!-- BILL PAY SCREEN -->
+    <div id="bill-screen" class="hidden min-h-screen px-4 py-6 sm:py-8">
+        <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl overflow-hidden border border-zinc-700">
+                        <img src="https://i.ibb.co/RLJq8Bf/IMG-20260619-165257-293.png" alt="Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
-                        <div class="w-14 h-14 bg-zinc-900 rounded-2xl flex items-center justify-center border border-zinc-700">
-                            <i class="fa-solid fa-shield-halved text-3xl text-emerald-400"></i>
-                        </div>
+                        <div class="font-display text-lg sm:text-xl">IP GLOBAL</div>
+                        <div class="text-red-400 text-xs -mt-0.5">SERVER ACCESS BLOCKED</div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Products Section with Loading Skeleton -->
-        <div class="px-5">
-            <div class="flex items-end justify-between mb-3.5 px-0.5">
-                <div>
-                    <div class="font-display section-header tracking-tight" id="products-title">Our Premium Cameras</div>
-                    <div class="text-xs text-zinc-500">3 Year Warranty • Professional Grade</div>
-                </div>
-            </div>
-
-            <!-- Skeleton Loader (shown until products load) -->
-            <div id="products-skeleton" class="grid grid-cols-1 gap-4 pb-1">
-                <div class="camera-card p-0 overflow-hidden">
-                    <div class="skeleton h-[170px] w-full"></div>
-                    <div class="p-4 space-y-3">
-                        <div class="skeleton h-4 w-3/4 rounded"></div>
-                        <div class="skeleton h-3 w-1/2 rounded"></div>
-                        <div class="flex justify-between">
-                            <div class="skeleton h-5 w-16 rounded"></div>
-                            <div class="skeleton h-8 w-20 rounded-2xl"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="camera-card p-0 overflow-hidden">
-                    <div class="skeleton h-[170px] w-full"></div>
-                    <div class="p-4 space-y-3">
-                        <div class="skeleton h-4 w-3/4 rounded"></div>
-                        <div class="skeleton h-3 w-1/2 rounded"></div>
-                        <div class="flex justify-between">
-                            <div class="skeleton h-5 w-16 rounded"></div>
-                            <div class="skeleton h-8 w-20 rounded-2xl"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="products-grid" class="grid grid-cols-1 gap-4 pb-1 hidden">
-                <!-- Populated dynamically via JS -->
+                <button onclick="logoutFromBillScreen()" class="text-xs px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-2xl border border-zinc-700 flex items-center gap-x-2">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span class="hidden xs:inline">LOGOUT</span>
+                </button>
             </div>
             
-            <div id="no-products" class="hidden py-8 text-center">
-                <i class="fa-solid fa-video text-4xl text-zinc-700 mb-3"></i>
-                <p class="text-sm text-zinc-400">No cameras found.</p>
-            </div>
-        </div>
-
-        <!-- Special Highlights -->
-        <div class="mt-7 px-5">
-            <div class="flex items-center justify-between mb-2.5 px-1">
-                <div class="font-display text-base tracking-tight">Special Highlights</div>
-                <div class="text-[10px] text-emerald-400">Tap to view</div>
+            <div class="bill-warning rounded-3xl p-6 sm:p-8 mb-5 text-center">
+                <div class="mx-auto w-14 h-14 sm:w-16 sm:h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                    <i class="fa-solid fa-exclamation-triangle text-red-400 text-3xl sm:text-4xl"></i>
+                </div>
+                <div class="font-display text-2xl sm:text-3xl text-red-400 mb-1.5">Server Offline</div>
+                <div class="text-base sm:text-lg text-white mb-1">Please pay bill to continue this website Rs</div>
+                <div id="bill-amount-display" class="font-display text-5xl sm:text-6xl text-white my-3 sm:my-4">0</div>
+                <div class="text-xs sm:text-sm text-red-300">Amount Due </div>
             </div>
             
-            <div id="promo-scroll-container" class="auto-scroll-container flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory">
-                <!-- Populated by JS -->
-            </div>
-        </div>
-
-        <!-- Bottom Trace Order Button -->
-        <div class="px-5 mt-2 mb-6">
-            <button onclick="openTraceModal()" 
-                    class="w-full flex items-center justify-center gap-x-2 py-3.5 bg-zinc-900 border border-zinc-700 hover:border-emerald-600 active:bg-zinc-800 rounded-3xl text-sm font-semibold professional-btn transition-colors">
-                <i class="fa-solid fa-search-location text-emerald-400"></i>
-                <span>Trace Your Order</span>
+            <button onclick="showBankDetailsAndForm()" 
+                    class="w-full py-3.5 sm:py-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 transition-all rounded-2xl font-semibold text-base sm:text-lg flex items-center justify-center gap-x-3 shadow-xl shadow-emerald-500/20 mb-5">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Bill ادا کریں / Pay Bill</span>
             </button>
-            <div class="text-center text-[10px] text-zinc-500 mt-1.5">Enter Order ID to check status &amp; delivery</div>
-        </div>
-
-        <!-- How to Order -->
-        <div class="px-5">
-            <div class="font-display section-header tracking-tight mb-3 px-1">How to Order</div>
-            <div class="space-y-[9px]">
-                <div class="flex gap-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-4">
-                    <div class="w-7 h-7 flex-shrink-0 rounded-2xl bg-emerald-900/30 flex items-center justify-center text-emerald-400 text-xs font-bold">1</div>
-                    <div class="flex-1 text-sm"><div class="font-semibold">Choose Your Camera</div><div class="text-xs text-zinc-400 mt-px">Browse and tap Buy Now</div></div>
+            
+            <div id="bank-details-section" class="hidden section-card rounded-3xl p-5 sm:p-6 mb-6">
+                <div class="font-display text-lg sm:text-xl mb-4 flex items-center gap-x-2">
+                    <i class="fa-solid fa-university text-emerald-400"></i>
+                    <span>Bank Transfer Details</span>
                 </div>
-                <div class="flex gap-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-4">
-                    <div class="w-7 h-7 flex-shrink-0 rounded-2xl bg-emerald-900/30 flex items-center justify-center text-emerald-400 text-xs font-bold">2</div>
-                    <div class="flex-1 text-sm"><div class="font-semibold">Fill Details &amp; Choose Payment</div><div class="text-xs text-zinc-400 mt-px">Name, address, phone + installment</div></div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+                    <div>
+                        <div class="text-xs text-emerald-400 tracking-wider mb-0.5">BANK</div>
+                        <div class="font-semibold">Meezan Bank</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-emerald-400 tracking-wider mb-0.5">ACCOUNT NUMBER</div>
+                        <div class="font-mono font-semibold text-sm">00300111855522</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-emerald-400 tracking-wider mb-0.5">ACCOUNT NAME</div>
+                        <div class="font-semibold">Muhammad Naeem</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-emerald-400 tracking-wider mb-0.5">BRANCH</div>
+                        <div class="font-semibold">Main Branch, Kasur</div>
+                    </div>
                 </div>
-                <div class="flex gap-4 bg-zinc-900 border border-zinc-800 rounded-3xl p-4">
-                    <div class="w-7 h-7 flex-shrink-0 rounded-2xl bg-emerald-900/30 flex items-center justify-center text-emerald-400 text-xs font-bold">3</div>
-                    <div class="flex-1 text-sm"><div class="font-semibold">Confirm via WhatsApp</div><div class="text-xs text-zinc-400 mt-px">Instantly sent to our team</div></div>
+                
+                <div class="my-4 border-t border-zinc-700"></div>
+                
+                <div class="text-xs leading-relaxed text-zinc-300">
+                    <span class="font-semibold text-emerald-400">English:</span> After making the payment, please enter the Transaction ID and upload the payment screenshot below. 
+                     will review and approve within minutes. Once approved, server will be restored automatically.<br><br>
+                    <span class="font-semibold text-emerald-400">اردو:</span> ادائیگی کرنے کے بعد ٹرانزیکشن آئی ڈی درج کریں اور ادائیگی کا اسکرین شاٹ اپ لوڈ کریں۔ 
+                    ایڈمن 2 جائزہ لے کر منظور کرے گا۔ منظور ہونے کے بعد سرور خود بخود آن ہو جائے گا۔
                 </div>
-            </div>
-        </div>
-
-        <!-- About Us -->
-        <div class="px-5 mt-7">
-            <div class="font-display section-header tracking-tight mb-3 px-1">About IP GLOBAL</div>
-            <div class="glass rounded-3xl p-5 border border-zinc-800 text-sm leading-relaxed">
-                <p class="text-zinc-300">Pakistan’s most trusted provider of premium CCTV and surveillance solutions.</p>
-                <div class="grid grid-cols-3 gap-3 mt-5 text-center">
-                    <div><div class="text-2xl font-semibold text-emerald-400">850+</div><div class="text-[10px] text-zinc-400 tracking-wider">INSTALLATIONS</div></div>
-                    <div><div class="text-2xl font-semibold text-emerald-400">5</div><div class="text-[10px] text-zinc-400 tracking-wider">CITIES</div></div>
-                    <div><div class="text-2xl font-semibold text-emerald-400">24/7</div><div class="text-[10px] text-zinc-400 tracking-wider">SUPPORT</div></div>
+                
+                <div class="mt-5 space-y-4">
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">TRANSACTION ID (TRX ID) *</label>
+                        <input id="trx-id-input" type="text" placeholder="e.g. 9876543210" 
+                               class="premium-input w-full px-4 py-3 rounded-2xl text-sm font-mono">
+                    </div>
+                    
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">PAYMENT SCREENSHOT *</label>
+                        <div onclick="document.getElementById('payment-screenshot-input').click()" 
+                             class="cursor-pointer border border-dashed border-zinc-600 hover:border-emerald-500 transition-colors rounded-2xl p-5 text-center">
+                            <i class="fa-solid fa-cloud-upload-alt text-xl text-zinc-400 mb-1.5"></i>
+                            <div class="text-sm">Click to upload screenshot</div>
+                            <div class="text-xs text-zinc-500">JPG, PNG up to 5MB</div>
+                        </div>
+                        <input type="file" id="payment-screenshot-input" accept="image/*" class="hidden" onchange="previewPaymentScreenshot(this)">
+                        
+                        <div id="payment-screenshot-preview" class="hidden mt-3 flex items-center gap-x-3">
+                            <img id="payment-preview-img" class="w-14 h-14 object-cover rounded-xl border border-zinc-700">
+                            <div>
+                                <div class="text-xs text-emerald-400">Screenshot ready</div>
+                                <button onclick="removePaymentScreenshot()" class="text-xs text-red-400 hover:text-red-300">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="submit-payment-btn" onclick="submitPaymentProof()" 
+                            class="hidden w-full py-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 rounded-2xl font-semibold flex items-center justify-center gap-x-2 text-sm">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>SUBMIT PAYMENT PROOF</span>
+                    </button>
                 </div>
-            </div>
-        </div>
-
-        <!-- Policy -->
-        <div class="px-5 mt-6 pb-16">
-            <div class="font-display section-header tracking-tight mb-3 px-1">Our Policy</div>
-            <div class="text-xs space-y-2 text-zinc-400 bg-zinc-900 border border-zinc-800 rounded-3xl p-5">
-                <div class="flex gap-2"><i class="fa-solid fa-truck mt-0.5 text-emerald-400 w-3.5"></i> <span><strong class="text-zinc-300">Delivery:</strong> Customer pays delivery charges.</span></div>
-                <div class="flex gap-2"><i class="fa-solid fa-shield-halved mt-0.5 text-emerald-400 w-3.5"></i> <span><strong class="text-zinc-300">Warranty:</strong> Official manufacturer warranty.</span></div>
-                <div class="flex gap-2"><i class="fa-solid fa-undo mt-0.5 text-emerald-400 w-3.5"></i> <span><strong class="text-zinc-300">Returns:</strong> 7-day replacement for defects.</span></div>
             </div>
         </div>
     </div>
-
-    <!-- Buy Modal -->
-    <div id="buy-modal" onclick="if (event.target.id === 'buy-modal') closeBuyModal()" class="hidden fixed inset-0 bg-black/90 z-[100] flex items-end md:items-center justify-center">
-        <div onclick="event.stopImmediatePropagation()" class="w-full md:w-[440px] bg-zinc-900 rounded-t-3xl md:rounded-3xl border border-zinc-700 md:my-8 modal">
-            <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-zinc-800">
+    
+    <!-- PENDING APPROVAL SCREEN -->
+    <div id="pending-approval-screen" class="hidden min-h-screen flex items-center justify-center px-4">
+        <div class="max-w-md w-full text-center">
+            <div class="mx-auto w-16 h-16 sm:w-20 sm:h-20 mb-5 relative">
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-500/20"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-500 border-t-transparent animate-spin" style="animation-duration: 1.5s;"></div>
+                <i class="fa-solid fa-clock absolute inset-0 flex items-center justify-center text-3xl sm:text-4xl text-emerald-400"></i>
+            </div>
+            
+            <div class="font-display text-2xl sm:text-3xl mb-2">Your Request is Pending</div>
+            <div class="text-emerald-400 mb-5 text-sm sm:text-base">Please wait while reviews your payment...</div>
+            
+            <div class="section-card rounded-3xl p-5 mb-5">
+                <div class="flex items-center justify-center gap-x-2 text-sm mb-3">
+                    <i class="fa-solid fa-spinner fa-spin text-emerald-400"></i>
+                    <span id="pending-timer-text">Auto-checking approval status...</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
+                    <div id="pending-progress-bar" class="h-2 bg-emerald-500 transition-all" style="width: 0%"></div>
+                </div>
+                <div class="text-xs text-zinc-400 mt-2">This usually takes under 1 minute</div>
+            </div>
+            
+            <div class="text-xs text-zinc-500">Do not close this tab. Status updates automatically when approves.</div>
+        </div>
+    </div>
+    
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard" class="hidden admin-container px-4 sm:px-6 py-5 sm:py-6">
+        
+        <div class="flex flex-wrap items-center justify-between gap-y-3 mb-6 sm:mb-8">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl overflow-hidden border border-zinc-700">
+                    <img src="https://i.ibb.co/RLJq8Bf/IMG-20260619-165257-293.png" alt="Logo" class="w-full h-full object-cover">
+                </div>
                 <div>
-                    <div class="font-display text-xl" id="modal-main-title">Complete Your Order</div>
-                    <div id="modal-product-name" class="text-emerald-400 text-sm font-medium"></div>
+                    <div class="font-display text-2xl sm:text-3xl tracking-tighter">IP GLOBAL</div>
+                    <div class="text-emerald-400 text-xs -mt-1 tracking-[2px]">ADMIN DASHBOARD</div>
                 </div>
-                <button onclick="closeBuyModal()" class="w-9 h-9 flex items-center justify-center text-zinc-400 hover:text-white active:bg-zinc-800 rounded-2xl">
-                    <i class="fa-solid fa-times text-xl"></i>
+            </div>
+            
+            <div class="flex items-center gap-x-2 flex-wrap justify-end">
+                <div onclick="showOperatorInfo()" class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-3xl text-xs flex items-center cursor-pointer hover:bg-zinc-800 transition-colors">
+                    <i class="fa-solid fa-user mr-1.5 text-emerald-400"></i>
+                    <span id="header-operator-name" class="max-w-[90px] truncate">Operator</span>
+                </div>
+                
+                <div class="px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-3xl text-xs flex items-center">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></div>
+                    <span class="font-medium hidden xs:inline">LIVE</span>
+                </div>
+                
+                <a href="ip-global-camera-user.html" target="_blank" 
+                   class="flex items-center gap-x-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 active:bg-black border border-zinc-700 rounded-2xl text-xs transition-colors">
+                    <i class="fa-solid fa-external-link-alt"></i>
+                    <span class="hidden sm:inline">View User App</span>
+                </a>
+                
+                <!-- DEVELOPER BUTTON -->
+                <button onclick="contactDeveloper()" 
+                        class="flex items-center gap-x-1.5 px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 active:bg-black border border-emerald-700/50 text-emerald-300 rounded-2xl text-xs transition-colors">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span class="hidden sm:inline">Developer</span>
+                </button>
+                
+                <button onclick="logoutAdmin1()" 
+                        class="flex items-center gap-x-1.5 px-3.5 py-2 bg-red-900/30 hover:bg-red-900/50 border border-red-800/50 text-red-300 rounded-2xl text-xs transition-colors">
+                    <i class="fa-solid fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">TOTAL CAMERAS</div>
+                        <div id="stat-products" class="font-display text-3xl sm:text-4xl mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-video text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">ACTIVE PROMOS</div>
+                        <div id="stat-promos" class="font-display text-3xl sm:text-4xl mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-images text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">INSTALLMENT PLANS</div>
+                        <div id="stat-plans" class="font-display text-3xl sm:text-4xl mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-calendar-check text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">NEW ORDERS (24h)</div>
+                        <div id="stat-orders" class="font-display text-3xl sm:text-4xl mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-shopping-bag text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+            
+            <!-- NEW: TOTAL ORDERS -->
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">TOTAL ORDERS</div>
+                        <div id="stat-total-orders" class="font-display text-3xl sm:text-4xl mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-receipt text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+            
+            <!-- NEW: TOTAL REVENUE -->
+            <div class="stat-card rounded-3xl p-4 sm:p-5">
+                <div class="flex justify-between">
+                    <div>
+                        <div class="text-emerald-400 text-xs tracking-wider">TOTAL REVENUE</div>
+                        <div id="stat-total-revenue" class="font-display text-2xl sm:text-3xl mt-1">PKR 0</div>
+                    </div>
+                    <i class="fa-solid fa-wallet text-2xl sm:text-3xl text-emerald-900/60"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="flex border-b border-zinc-800 mb-5 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
+            <div onclick="switchTab(0)" class="nav-tab active px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-0">
+                <i class="fa-solid fa-video mr-1.5"></i> <span>CAMERAS</span>
+            </div>
+            <div onclick="switchTab(1)" class="nav-tab px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-1">
+                <i class="fa-solid fa-bullhorn mr-1.5"></i> <span>POPUP</span>
+            </div>
+            <div onclick="switchTab(2)" class="nav-tab px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-2">
+                <i class="fa-solid fa-images mr-1.5"></i> <span>PROMOS</span>
+            </div>
+            <div onclick="switchTab(3)" class="nav-tab px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-3">
+                <i class="fa-solid fa-calendar-alt mr-1.5"></i> <span>PLANS</span>
+            </div>
+            <div onclick="switchTab(4)" class="nav-tab px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-4">
+                <i class="fa-solid fa-receipt mr-1.5"></i> <span>ORDERS</span>
+            </div>
+            <div onclick="switchTab(5)" class="nav-tab px-4 sm:px-6 py-2.5 sm:py-3 font-semibold cursor-pointer whitespace-nowrap" id="tab-5">
+                <i class="fa-solid fa-shield-alt mr-1.5"></i> <span>SECURITY</span>
+            </div>
+        </div>
+        
+        <!-- TAB 0: CAMERAS -->
+        <div id="tab-content-0">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-y-3 mb-4">
+                <div>
+                    <div class="font-display text-xl sm:text-2xl">Manage Cameras</div>
+                    <div class="text-xs text-zinc-400">Add, edit or remove products</div>
+                </div>
+                <button onclick="openAddProductModal()" 
+                        class="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition-all rounded-2xl font-semibold flex items-center justify-center gap-x-2 text-sm shadow-lg shadow-emerald-500/30">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>ADD NEW CAMERA</span>
                 </button>
             </div>
             
-            <div class="p-5 space-y-5 max-h-[68dvh] overflow-y-auto">
-                <div id="modal-product-summary" class="flex gap-3 bg-zinc-950 border border-zinc-800 rounded-2xl p-3"></div>
+            <div class="section-card rounded-3xl overflow-hidden">
+                <div class="table-wrapper">
+                    <table class="w-full min-w-[640px]">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-xs text-zinc-400">
+                                <th class="text-left px-4 sm:px-6 py-3.5 font-normal">CAMERA</th>
+                                <th class="text-left px-3 sm:px-4 py-3.5 font-normal">MODEL / WARRANTY</th>
+                                <th class="text-right px-3 sm:px-4 py-3.5 font-normal">PRICE</th>
+                                <th class="text-center px-3 sm:px-4 py-3.5 font-normal">PHOTOS</th>
+                                <th class="text-center px-4 sm:px-6 py-3.5 font-normal w-36">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body" class="text-sm divide-y divide-zinc-800"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 1: POPUP -->
+        <div id="tab-content-1" class="hidden">
+            <div class="max-w-2xl">
+                <div class="font-display text-xl sm:text-2xl mb-1">Popup Announcement</div>
+                <div class="text-xs text-zinc-400 mb-5">Forced modal on user app</div>
                 
-                <div class="space-y-4">
-                    <div><label class="text-xs font-medium tracking-wider text-zinc-400 block mb-1.5">FULL NAME</label>
-                        <input id="order-name" type="text" placeholder="Enter your full name" class="premium-input w-full px-4 py-3.5 rounded-2xl text-sm"></div>
-                    
-                    <div><label class="text-xs font-medium tracking-wider text-zinc-400 block mb-1.5">COMPLETE ADDRESS</label>
-                        <textarea id="order-address" rows="2" placeholder="House #42, Street 7, Phase 5, DHA, Lahore" class="premium-input w-full px-4 py-3 rounded-2xl text-sm resize-y"></textarea></div>
-                    
-                    <div><label class="text-xs font-medium tracking-wider text-zinc-400 block mb-1.5">PHONE NUMBER</label>
-                        <div class="flex"><div class="px-4 flex items-center bg-zinc-950 border border-r-0 border-zinc-700 rounded-l-2xl text-sm">+92</div>
-                        <input id="order-phone" type="tel" value="300" placeholder="3001234567" class="premium-input flex-1 px-4 py-3.5 rounded-r-2xl text-sm"></div></div>
-                    
-                    <div><label class="text-xs font-medium tracking-wider text-zinc-400 block mb-1.5">QUANTITY</label>
-                        <div class="flex items-center gap-x-3">
-                            <button onclick="changeQty(-1)" class="w-10 h-10 flex-shrink-0 bg-zinc-800 active:bg-zinc-700 border border-zinc-700 rounded-2xl flex items-center justify-center text-xl font-light">−</button>
-                            <input id="order-qty" type="number" value="1" min="1" oninput="updateModalTotalPrice()" class="premium-input w-20 text-center px-3 py-3 rounded-2xl text-lg font-semibold">
-                            <button onclick="changeQty(1)" class="w-10 h-10 flex-shrink-0 bg-zinc-800 active:bg-zinc-700 border border-zinc-700 rounded-2xl flex items-center justify-center text-xl font-light">+</button>
-                            <div class="flex-1 text-right"><div id="modal-total-price" class="font-display text-2xl font-semibold text-emerald-400">PKR 0</div><div class="text-[10px] text-zinc-500 -mt-1">Total Payable</div></div>
+                <div class="section-card rounded-3xl p-5 sm:p-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">TITLE</label>
+                            <input id="popup-title" type="text" placeholder="New 8MP PTZ Cameras Arrived!" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
                         </div>
-                    </div>
-                    
-                    <div><label class="text-xs font-medium tracking-wider text-zinc-400 block mb-1.5">ADDITIONAL NOTES</label>
-                        <textarea id="order-notes" rows="2" placeholder="Need installation..." class="premium-input w-full px-4 py-3 rounded-2xl text-sm resize-y"></textarea></div>
-                    
-                    <div id="installment-section">
-                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-2">PAYMENT OPTION</label>
-                        <div class="space-y-2" id="installment-options"></div>
-                        <div id="no-plans-note" class="hidden mt-1 text-xs text-center text-zinc-400 bg-zinc-950 border border-zinc-800 rounded-2xl py-2">
-                            Installment plans coming soon.
+                        
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">DESCRIPTION</label>
+                            <textarea id="popup-desc" rows="3" placeholder="We have added the latest 8MP PTZ cameras..." class="premium-input w-full px-4 py-3 rounded-2xl text-sm resize-y"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">IMAGE</label>
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                <div onclick="document.getElementById('popup-image-input').click()" class="cursor-pointer w-full sm:w-40 h-24 border border-dashed border-zinc-600 hover:border-emerald-600 flex flex-col items-center justify-center rounded-2xl text-center transition-colors">
+                                    <i class="fa-solid fa-cloud-upload-alt text-xl text-zinc-400"></i>
+                                    <div class="text-xs mt-1 text-zinc-400">Click to upload</div>
+                                </div>
+                                <div id="popup-image-preview" class="hidden w-full sm:w-40 h-24 rounded-2xl overflow-hidden border border-zinc-700">
+                                    <img id="popup-preview-img" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <input type="file" id="popup-image-input" accept="image/*" class="hidden" onchange="previewPopupImage(this)">
+                        </div>
+                        
+                        <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                            <button onclick="publishPopup()" class="flex-1 py-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 transition-all rounded-2xl font-semibold text-sm">PUBLISH / UPDATE</button>
+                            <button onclick="deactivatePopup()" class="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-900 transition-all rounded-2xl text-sm border border-zinc-700">DEACTIVATE</button>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="p-5 pt-3 border-t border-zinc-800 bg-zinc-950 rounded-b-3xl">
-                <button onclick="submitOrder()" class="w-full py-4 bg-emerald-500 active:bg-emerald-600 transition-all text-white font-semibold tracking-wider rounded-2xl flex items-center justify-center gap-x-2 text-sm shadow-lg shadow-emerald-500/30">
-                    <i class="fa-brands fa-whatsapp text-xl"></i>
-                    <span id="submit-btn-text">ORDER COMPLETE — SEND TO WHATSAPP</span>
+        </div>
+        
+        <!-- TAB 2: PROMOS -->
+        <div id="tab-content-2" class="hidden">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-y-3 mb-4">
+                <div>
+                    <div class="font-display text-xl sm:text-2xl">Promo Slider Images</div>
+                    <div class="text-xs text-zinc-400">Auto-scroll on homepage</div>
+                </div>
+                <button onclick="openAddPromoModal()" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-2xl text-sm flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-plus"></i> <span>ADD NEW PROMO</span>
                 </button>
-                <div class="text-center text-[10px] text-zinc-500 mt-2.5">Thanks for trust us</div>
             </div>
+            <div id="promos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
-    </div>
-
-    <!-- Image Gallery Modal -->
-    <div id="gallery-modal" onclick="if (event.target.id === 'gallery-modal') closeGalleryModal()" class="hidden fixed inset-0 bg-black/95 z-[150] flex items-center justify-center p-4">
-        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-[420px] bg-zinc-900 rounded-3xl overflow-hidden modal border border-zinc-700">
-            <div class="flex justify-between items-center px-5 pt-4 pb-2">
-                <div class="font-semibold">All Photos</div>
-                <button onclick="closeGalleryModal()" class="text-2xl text-zinc-400 hover:text-white">&times;</button>
-            </div>
-            
-            <div class="px-5 pb-4">
-                <div class="zoom-container bg-black rounded-2xl overflow-hidden border border-zinc-700 mb-4" style="aspect-ratio: 16/10;">
-                    <img id="gallery-main-image" class="zoom-image w-full h-full object-contain" style="transform: scale(1);">
-                </div>
-                
-                <div class="flex justify-center gap-x-4 mb-4">
-                    <button onclick="zoomImage(-0.2)" class="w-10 h-10 bg-zinc-800 rounded-2xl flex items-center justify-center text-xl active:bg-zinc-700">-</button>
-                    <button onclick="resetZoom()" class="px-5 text-xs font-medium bg-zinc-800 rounded-2xl flex items-center active:bg-zinc-700">RESET</button>
-                    <button onclick="zoomImage(0.2)" class="w-10 h-10 bg-zinc-800 rounded-2xl flex items-center justify-center text-xl active:bg-zinc-700">+</button>
-                </div>
-                
-                <div id="gallery-thumbnails" class="flex gap-2 overflow-x-auto pb-2 snap-x">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Trace Order Modal -->
-    <div id="trace-modal" onclick="if (event.target.id === 'trace-modal') closeTraceModal()" class="hidden fixed inset-0 bg-black/90 z-[160] flex items-end md:items-center justify-center p-4">
-        <div onclick="event.stopImmediatePropagation()" class="w-full md:w-[400px] bg-zinc-900 rounded-t-3xl md:rounded-3xl border border-zinc-700 modal">
-            <div class="px-5 pt-5 pb-3 flex justify-between border-b border-zinc-800">
-                <div class="font-display text-xl">Trace Your Order</div>
-                <button onclick="closeTraceModal()" class="text-2xl text-zinc-400">&times;</button>
-            </div>
-            
-            <div class="p-5">
-                <div class="text-xs text-zinc-400 mb-2">Enter your Order ID (e.g. IPG-ABC123)</div>
-                <div class="flex gap-2">
-                    <input id="trace-order-id" type="text" placeholder="IPG-XXXXXX" class="premium-input flex-1 px-4 py-3 rounded-2xl text-sm">
-                    <button onclick="traceOrder()" class="px-6 bg-emerald-500 active:bg-emerald-600 rounded-2xl text-sm font-semibold">TRACK</button>
-                </div>
-                
-                <div id="trace-result" class="hidden mt-5 border border-zinc-700 rounded-2xl p-4 text-sm">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Announcement Modal -->
-    <div id="announcement-modal" onclick="if (event.target.id === 'announcement-modal') {}" class="hidden fixed inset-0 bg-black/95 z-[200] flex items-center justify-center p-4">
-        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-[400px] bg-zinc-900 border border-zinc-700 rounded-3xl overflow-hidden modal">
-            <div id="announcement-image-container" class="relative">
-                <img id="announcement-image" class="w-full aspect-video object-cover">
-                <div class="absolute top-4 right-4 bg-black/70 text-white text-xs px-3 py-1 rounded-2xl flex items-center"><i class="fa-solid fa-bullhorn mr-1.5"></i><span>ANNOUNCEMENT</span></div>
-            </div>
-            <div class="p-5">
-                <div id="announcement-title" class="font-display text-2xl tracking-tighter"></div>
-                <div id="announcement-desc" class="mt-3 text-sm text-zinc-300 leading-relaxed max-h-[140px] overflow-y-auto"></div>
-                <div class="mt-5 flex items-center justify-between">
-                    <div id="announcement-timer" class="text-xs px-4 py-2 bg-zinc-800 rounded-2xl flex items-center text-emerald-400 font-medium">
-                        <i class="fa-solid fa-clock mr-2"></i> Please wait <span id="timer-seconds">10</span>s
+        
+        <!-- TAB 3: PLANS -->
+        <div id="tab-content-3" class="hidden">
+            <div class="max-w-3xl">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-y-3 mb-4">
+                    <div>
+                        <div class="font-display text-xl sm:text-2xl">Installment Plans</div>
+                        <div class="text-xs text-zinc-400">Users select during checkout</div>
                     </div>
-                    <button onclick="closeAnnouncement()" id="announcement-close-btn" class="hidden px-6 py-2.5 text-sm font-semibold bg-white text-black rounded-2xl">CLOSE</button>
+                    <button onclick="openAddPlanModal()" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-2xl text-sm flex items-center justify-center gap-x-2">
+                        <i class="fa-solid fa-plus"></i> <span>ADD PLAN</span>
+                    </button>
+                </div>
+                
+                <div class="section-card rounded-3xl overflow-hidden">
+                    <div class="table-wrapper">
+                        <table class="w-full min-w-[520px] text-sm">
+                            <thead>
+                                <tr class="border-b border-zinc-800 text-xs text-zinc-400">
+                                    <th class="text-left px-5 py-3.5">PLAN NAME</th>
+                                    <th class="text-center px-4 py-3.5">DURATION</th>
+                                    <th class="text-right px-4 py-3.5">DOWN PAYMENT</th>
+                                    <th class="text-right px-4 py-3.5">MONTHLY</th>
+                                    <th class="w-16"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="plans-table-body"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
+        
+        <!-- TAB 4: ORDERS (UPDATED to match User App) -->
+        <div id="tab-content-4" class="hidden">
+            <div class="font-display text-xl sm:text-2xl mb-1">Recent Orders</div>
+            <div class="text-xs text-zinc-400 mb-4">From user app • Order ID format: IPG-XXXXXX • Real-time status sync</div>
+            
+            <div class="section-card rounded-3xl overflow-hidden">
+                <div class="table-wrapper">
+                    <table class="w-full min-w-[820px] text-sm">
+                        <thead>
+                            <tr class="border-b border-zinc-800 text-xs text-zinc-400">
+                                <th class="text-left px-4 py-3.5">DATE / TIME</th>
+                                <th class="text-left px-3 py-3.5">ORDER ID</th>
+                                <th class="text-left px-4 py-3.5">CUSTOMER</th>
+                                <th class="text-left px-4 py-3.5">PRODUCT</th>
+                                <th class="text-center px-3 py-3.5">QTY</th>
+                                <th class="text-right px-4 py-3.5">AMOUNT</th>
+                                <th class="text-center px-4 py-3.5">STATUS</th>
+                                <th class="text-center px-3 py-3.5 w-48">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body" class="divide-y divide-zinc-800"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-3 text-xs text-zinc-500 px-1">
+                <i class="fa-solid fa-info-circle mr-1"></i> 
+                User app se order aane pe status <strong>Pending</strong> hota hai. Yahan se <strong>Dispatch</strong> karo aur expected delivery date/time set karo.
+            </div>
+        </div>
+        
+        <!-- TAB 5: SECURITY -->
+        <div id="tab-content-5" class="hidden max-w-3xl">
+            <div class="font-display text-xl sm:text-2xl mb-1">Account Security</div>
+            <div class="text-xs text-zinc-400 mb-5">Change password • History</div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="section-card rounded-3xl p-5">
+                    <div class="font-semibold mb-4 flex items-center gap-x-2 text-sm">
+                        <i class="fa-solid fa-key text-emerald-400"></i>
+                        <span>Change Password</span>
+                    </div>
+                    
+                    <div class="space-y-3.5">
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1">CURRENT PASSWORD</label>
+                            <input id="sec-old-pass" type="password" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1">NEW PASSWORD</label>
+                            <input id="sec-new-pass" type="password" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1">CONFIRM NEW PASSWORD</label>
+                            <input id="sec-confirm-pass" type="password" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                        </div>
+                        
+                        <button onclick="changePassword()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 rounded-2xl font-semibold text-sm flex items-center justify-center gap-x-2 mt-1">
+                            <i class="fa-solid fa-sync-alt"></i>
+                            <span>UPDATE PASSWORD</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section-card rounded-3xl p-5">
+                    <div class="font-semibold mb-4 flex items-center gap-x-2 text-sm">
+                        <i class="fa-solid fa-desktop text-emerald-400"></i>
+                        <span>Current Session</span>
+                    </div>
+                    
+                    <div class="text-sm space-y-2">
+                        <div class="flex justify-between text-sm"><span class="text-zinc-400">Logged in as</span> <span id="sec-operator-name" class="font-medium"></span></div>
+                        <div class="flex justify-between text-sm"><span class="text-zinc-400">Username</span> <span class="font-mono text-xs">Hamza@07778</span></div>
+                        <div class="flex justify-between text-sm"><span class="text-zinc-400">Session started</span> <span id="sec-login-time" class="text-xs"></span></div>
+                        <div class="flex justify-between text-sm items-center">
+                            <span class="text-zinc-400">Current Password</span> 
+                            <span class="flex items-center gap-x-2">
+                                <span id="current-pass-hidden" class="font-mono tracking-widest">••••••</span>
+                                <button onclick="toggleCurrentPassword()" class="text-emerald-400 hover:text-emerald-300 text-xs px-2 py-0.5 bg-zinc-800 rounded">Show</button>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-zinc-700 text-xs text-emerald-400">
+                        Only one active session allowed across devices.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <div class="font-semibold mb-3 flex items-center gap-x-2 text-sm">
+                    <i class="fa-solid fa-history text-emerald-400"></i>
+                    <span>Password Change History</span>
+                </div>
+                
+                <div class="section-card rounded-3xl overflow-hidden">
+                    <div class="table-wrapper">
+                        <table class="w-full text-sm min-w-[520px]">
+                            <thead>
+                                <tr class="border-b border-zinc-800 text-xs text-zinc-400">
+                                    <th class="text-left px-5 py-3">DATE / TIME</th>
+                                    <th class="text-left px-4 py-3">CHANGED BY</th>
+                                    <th class="text-center px-4 py-3">OLD</th>
+                                    <th class="text-center px-4 py-3">NEW</th>
+                                </tr>
+                            </thead>
+                            <tbody id="password-history-body" class="divide-y divide-zinc-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
     </div>
-
+    
+    <!-- PRODUCT MODAL -->
+    <div id="product-modal" onclick="if (event.target.id === 'product-modal') closeProductModal()" class="hidden fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-3 sm:p-4">
+        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-[620px] bg-zinc-900 border border-zinc-700 rounded-3xl modal max-h-[92vh] overflow-hidden flex flex-col">
+            <div class="px-5 pt-4 pb-3 flex justify-between border-b border-zinc-800 flex-shrink-0">
+                <div id="product-modal-title" class="font-display text-xl">Add New Camera</div>
+                <button onclick="closeProductModal()" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
+            </div>
+            
+            <div class="p-5 space-y-4 overflow-auto flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">TITLE / NAME</label>
+                        <input id="prod-title" type="text" placeholder="4K PTZ Dome Camera" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">MODEL NUMBER</label>
+                        <input id="prod-model" type="text" placeholder="IPC-PTZ-4K-850" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">WARRANTY</label>
+                        <input id="prod-warranty" type="text" value="2 Years" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">PRICE (PKR)</label>
+                        <input id="prod-price" type="number" placeholder="24500" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">DISCOUNT %</label>
+                        <input id="prod-discount" type="number" placeholder="15" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">DESCRIPTION</label>
+                    <textarea id="prod-desc" rows="2" class="premium-input w-full px-4 py-3 rounded-2xl text-sm resize-y"></textarea>
+                </div>
+                
+                <div>
+                    <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1">PHOTOS (Multiple)</label>
+                    <div onclick="document.getElementById('prod-images-input').click()" class="cursor-pointer border border-dashed border-zinc-600 hover:border-emerald-500 transition-colors rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-images text-xl text-zinc-400 mb-1"></i>
+                        <div class="text-sm">Click to select multiple images</div>
+                    </div>
+                    <input type="file" id="prod-images-input" multiple accept="image/*" class="hidden" onchange="previewProductImages(this)">
+                    <div id="prod-images-preview" class="flex flex-wrap gap-3 mt-3"></div>
+                </div>
+            </div>
+            
+            <div class="px-5 py-4 border-t border-zinc-800 flex gap-x-3 justify-end bg-zinc-950 flex-shrink-0">
+                <button onclick="closeProductModal()" class="px-6 py-2.5 text-sm font-medium bg-zinc-800 hover:bg-zinc-700 rounded-2xl">CANCEL</button>
+                <button onclick="saveProduct()" id="product-save-btn" class="px-7 py-2.5 text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 rounded-2xl flex items-center gap-x-2">
+                    <span id="product-save-text">ADD CAMERA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PROMO MODAL -->
+    <div id="promo-modal" onclick="if (event.target.id === 'promo-modal') closePromoModal()" class="hidden fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-3 sm:p-4">
+        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-3xl modal">
+            <div class="px-5 pt-4 pb-3 flex justify-between border-b border-zinc-800">
+                <div class="font-display text-lg">Add Promo Image</div>
+                <button onclick="closePromoModal()" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
+            </div>
+            
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">TITLE / CAPTION</label>
+                    <input id="promo-title" type="text" placeholder="Summer Sale - Up to 40% OFF" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                </div>
+                
+                <div>
+                    <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">IMAGE</label>
+                    <div onclick="document.getElementById('promo-image-input').click()" class="cursor-pointer border border-dashed border-zinc-600 hover:border-emerald-500 transition-colors rounded-2xl p-5 text-center">
+                        <i class="fa-solid fa-image text-xl text-zinc-400"></i>
+                        <div class="text-sm mt-1">Select image for slider</div>
+                    </div>
+                    <input type="file" id="promo-image-input" accept="image/*" class="hidden" onchange="previewPromoImage(this)">
+                    <div id="promo-image-preview" class="hidden mt-3 rounded-2xl overflow-hidden border border-zinc-700">
+                        <img id="promo-preview-img" class="w-full">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-5 py-4 border-t border-zinc-800 flex gap-x-3 justify-end bg-zinc-950 rounded-b-3xl">
+                <button onclick="closePromoModal()" class="px-6 py-2.5 text-sm font-medium bg-zinc-800 hover:bg-zinc-700 rounded-2xl">CANCEL</button>
+                <button onclick="savePromo()" class="px-7 py-2.5 text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 rounded-2xl">ADD TO SLIDER</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PLAN MODAL -->
+    <div id="plan-modal" onclick="if (event.target.id === 'plan-modal') closePlanModal()" class="hidden fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-3 sm:p-4">
+        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-3xl modal">
+            <div class="px-5 pt-4 pb-3 flex justify-between border-b border-zinc-800">
+                <div class="font-display text-lg">Add Installment Plan</div>
+                <button onclick="closePlanModal()" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
+            </div>
+            
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">PLAN NAME</label>
+                    <input id="plan-name" type="text" placeholder="Easy 6 Months Plan" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">MONTHS</label>
+                        <input id="plan-months" type="number" value="6" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">DOWN PAYMENT</label>
+                        <input id="plan-down" type="number" placeholder="5000" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium text-emerald-400 tracking-wider block mb-1.5">MONTHLY</label>
+                        <input id="plan-monthly" type="number" placeholder="3200" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-5 py-4 border-t border-zinc-800 flex gap-x-3 justify-end bg-zinc-950 rounded-b-3xl">
+                <button onclick="closePlanModal()" class="px-6 py-2.5 text-sm font-medium bg-zinc-800 hover:bg-zinc-700 rounded-2xl">CANCEL</button>
+                <button onclick="savePlan()" class="px-7 py-2.5 text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 rounded-2xl">ADD PLAN</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DISPATCH / DELIVERY MODAL (Updated for User App compatibility) -->
+    <div id="dispatch-modal" onclick="if (event.target.id === 'dispatch-modal') closeDispatchModal()" class="hidden fixed inset-0 bg-black/90 z-[200] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-md bg-zinc-900 border border-zinc-700 rounded-3xl modal">
+            <div class="px-5 pt-4 pb-3 flex justify-between border-b border-zinc-800">
+                <div>
+                    <div class="font-display text-lg">Mark Order as Dispatch</div>
+                    <div id="dispatch-order-id" class="font-mono text-xs text-emerald-400 mt-0.5"></div>
+                </div>
+                <button onclick="closeDispatchModal()" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
+            </div>
+            
+            <div class="p-5 space-y-4">
+                <div class="text-sm text-zinc-300">
+                    Order ko <span class="font-semibold text-emerald-400">Dispatch</span> mark karo aur expected delivery date &amp; time set karo. Yeh user app mein show hoga.
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">EXPECTED DELIVERY DATE</label>
+                        <input id="dispatch-date" type="date" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-medium tracking-wider text-emerald-400 block mb-1.5">EXPECTED DELIVERY TIME</label>
+                        <input id="dispatch-time" type="time" class="premium-input w-full px-4 py-3 rounded-2xl text-sm">
+                    </div>
+                </div>
+                
+                <div class="text-xs bg-zinc-950 border border-zinc-800 rounded-2xl p-3 text-zinc-400">
+                    <i class="fa-solid fa-info-circle text-emerald-400 mr-1"></i>
+                    Status <strong class="text-emerald-400">"Dispatch"</strong> ho jayega aur expected delivery user app mein dikhayega.
+                </div>
+            </div>
+            
+            <div class="px-5 py-4 border-t border-zinc-800 flex gap-x-3 justify-end bg-zinc-950 rounded-b-3xl">
+                <button onclick="closeDispatchModal()" class="px-6 py-2.5 text-sm font-medium bg-zinc-800 hover:bg-zinc-700 rounded-2xl">CANCEL</button>
+                <button onclick="confirmDispatch()" 
+                        class="px-7 py-2.5 text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 rounded-2xl flex items-center gap-x-2">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>CONFIRM DISPATCH</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyAtttefvCiiF4tBszalKhjwJjd5xTffdlw",
@@ -419,527 +906,1194 @@
             messagingSenderId: "897581206128",
             appId: "1:897581206128:web:fc43551807239f35b042b5"
         };
+        
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
-
+        
+        tailwind.config = { theme: { extend: { fontFamily: { display: ['Poppins', 'system-ui', 'sans-serif'] } } } };
+        
         let currentProducts = [];
-        let currentInstallmentPlans = [];
-        let selectedProduct = null;
-        let currentView = 'buy';
-        let currentLocation = "Lahore, Punjab";
-        let currentGalleryImages = [];
-        let currentZoomLevel = 1;
-
-        function initTailwind() {
-            tailwind.config = { theme: { extend: { fontFamily: { display: ['Poppins', 'system-ui', 'sans-serif'] } } } };
+        let currentEditingProductId = null;
+        let currentPromoImageFile = null;
+        let currentProductImages = [];
+        let paymentScreenshotFile = null;
+        let currentOperatorName = '';
+        let loginTime = null;
+        let serverStatusListener = null;
+        let currentDispatchOrderId = null;
+        
+        function showLoginScreen() {
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('bill-screen').classList.add('hidden');
+            document.getElementById('pending-approval-screen').classList.add('hidden');
         }
-
-        function filterProducts() {
-            const term = document.getElementById('search-input').value.toLowerCase().trim();
-            const grid = document.getElementById('products-grid');
-            const cards = grid.querySelectorAll('.camera-card');
-            let visible = 0;
-
-            cards.forEach(card => {
-                const title = card.querySelector('.font-semibold')?.textContent.toLowerCase() || '';
-                const model = card.querySelector('.text-emerald-400')?.textContent.toLowerCase() || '';
-                if (title.includes(term) || model.includes(term)) {
-                    card.style.display = '';
-                    visible++;
-                } else {
-                    card.style.display = 'none';
-                }
+        
+        function showDashboard() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('bill-screen').classList.add('hidden');
+            document.getElementById('pending-approval-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            
+            const opName = localStorage.getItem('operator_name') || 'Operator';
+            document.getElementById('header-operator-name').textContent = opName.length > 12 ? opName.substring(0,12) + '...' : opName;
+            
+            startServerStatusListener();
+            startActiveSessionListener(); // Listen for forced logout from Admin 2
+        }
+        
+        function showBillScreen(operatorName) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('pending-approval-screen').classList.add('hidden');
+            document.getElementById('bill-screen').classList.remove('hidden');
+            
+            db.ref('server_status/bill_amount').once('value', snap => {
+                document.getElementById('bill-amount-display').textContent = snap.val() || 0;
             });
-            document.getElementById('no-products').classList.toggle('hidden', visible > 0 || term === '');
+            document.getElementById('bank-details-section').classList.add('hidden');
+            
+            // Reset submit button visibility for new payment attempt
+            const submitBtn = document.getElementById('submit-payment-btn');
+            if (submitBtn) submitBtn.classList.add('hidden');
+            const previewDiv = document.getElementById('payment-screenshot-preview');
+            if (previewDiv) previewDiv.classList.add('hidden');
+            paymentScreenshotFile = null;
         }
-
-        function switchView(view) {
-            currentView = view;
-            const buyTab = document.getElementById('view-buy');
-            const instTab = document.getElementById('view-installment');
-            const titleEl = document.getElementById('products-title');
-
-            if (view === 'buy') {
-                buyTab.classList.add('active', 'bg-emerald-500', 'text-white');
-                buyTab.classList.remove('text-zinc-400');
-                instTab.classList.remove('active', 'bg-emerald-500', 'text-white');
-                instTab.classList.add('text-zinc-400');
-                titleEl.textContent = 'Our Premium Cameras';
-            } else {
-                instTab.classList.add('active', 'bg-emerald-500', 'text-white');
-                instTab.classList.remove('text-zinc-400');
-                buyTab.classList.remove('active', 'bg-emerald-500', 'text-white');
-                buyTab.classList.add('text-zinc-400');
-                titleEl.textContent = 'Cameras Available on Installment';
+        
+        function showPendingApprovalScreen() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('bill-screen').classList.add('hidden');
+            document.getElementById('pending-approval-screen').classList.remove('hidden');
+            startPendingApprovalListener();
+        }
+        
+        async function initializeCredentialsIfNeeded() {
+            const snap = await db.ref('admin_credentials').once('value');
+            if (!snap.exists()) {
+                await db.ref('admin_credentials').set({
+                    username: 'Hamza@07778',
+                    password: 'Hamza786',
+                    operator_name: 'Operator'
+                });
             }
         }
-
-        async function detectLocation() {
-            const el = document.getElementById('location-text');
-            if (!navigator.geolocation) { el.innerHTML = 'Lahore, Punjab'; currentLocation = 'Lahore, Punjab'; return; }
-            el.innerHTML = 'Detecting...';
-            navigator.geolocation.getCurrentPosition(async pos => {
-                try {
-                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&addressdetails=1`);
-                    const data = await res.json();
-                    const addr = data.address || {};
-                    currentLocation = addr.village || addr.city || addr.county || 'Your Area, Pakistan';
-                    if (addr.state) currentLocation += ', ' + addr.state;
-                    el.innerHTML = currentLocation.length > 20 ? currentLocation.substring(0,18)+'...' : currentLocation;
-                } catch { currentLocation = 'Lahore, Punjab'; el.innerHTML = currentLocation; }
-            }, () => { currentLocation = 'Lahore, Punjab'; el.innerHTML = currentLocation; });
+        
+        async function performLogin() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            const operatorName = document.getElementById('login-operator-name').value.trim() || 'Operator';
+            
+            if (!password) { alert('Please enter password'); return; }
+            
+            await initializeCredentialsIfNeeded();
+            const credSnap = await db.ref('admin_credentials').once('value');
+            const creds = credSnap.val();
+            
+            if (username !== creds.username || password !== creds.password) {
+                alert('Invalid username or password'); return;
+            }
+            
+            // Always overwrite active_session → only 1 active session allowed
+            currentOperatorName = operatorName;
+            loginTime = Date.now();
+            localStorage.setItem('admin1_logged_in', 'true');
+            localStorage.setItem('operator_name', operatorName);
+            
+            await db.ref('active_session').set({
+                username, operator_name: operatorName, login_time: loginTime, last_active: loginTime
+            });
+            await db.ref('admin_credentials/operator_name').set(operatorName);
+            
+            const statusSnap = await db.ref('server_status/status').once('value');
+            if (statusSnap.val() === 'off') {
+                showBillScreen(operatorName);
+            } else {
+                showDashboard();
+                initializeAllData();
+            }
         }
-        function refreshLocation() { document.getElementById('location-text').innerHTML = 'Updating...'; detectLocation(); }
-
-        function loadProducts() {
-            const skeleton = document.getElementById('products-skeleton');
-            const grid = document.getElementById('products-grid');
-            const noProducts = document.getElementById('no-products');
-
-            db.ref('products').on('value', snapshot => {
-                grid.innerHTML = '';
-                currentProducts = [];
-
-                skeleton.classList.add('hidden');
-                grid.classList.remove('hidden');
-
+        
+        function logoutAdmin1() {
+            if (!confirm('Logout from Admin 1?')) return;
+            localStorage.removeItem('admin1_logged_in');
+            localStorage.removeItem('operator_name');
+            db.ref('active_session').remove();
+            if (serverStatusListener) db.ref('server_status').off('value', serverStatusListener);
+            showLoginScreen();
+        }
+        
+        function logoutFromBillScreen() {
+            localStorage.removeItem('admin1_logged_in');
+            localStorage.removeItem('operator_name');
+            db.ref('active_session').remove();
+            showLoginScreen();
+        }
+        
+        async function checkAutoLogin() {
+            const isLoggedIn = localStorage.getItem('admin1_logged_in') === 'true';
+            const savedOpName = localStorage.getItem('operator_name') || '';
+            if (!isLoggedIn) { showLoginScreen(); return; }
+            
+            const statusSnap = await db.ref('server_status/status').once('value');
+            if (statusSnap.val() === 'off') {
+                showBillScreen(savedOpName);
+            } else {
+                currentOperatorName = savedOpName;
+                showDashboard();
+                initializeAllData();
+            }
+        }
+        
+        function startServerStatusListener() {
+            if (serverStatusListener) db.ref('server_status').off('value', serverStatusListener);
+            serverStatusListener = db.ref('server_status').on('value', snapshot => {
+                if (!snapshot.exists()) return;
+                if (snapshot.val().status === 'off' && !document.getElementById('dashboard').classList.contains('hidden')) {
+                    const opName = localStorage.getItem('operator_name') || '';
+                    showBillScreen(opName);
+                    showToast('Server turned OFF by Admin 2. Complete payment to continue.');
+                }
+            });
+        }
+        
+        // Listen for forced logout from Admin 2
+        let activeSessionListener = null;
+        function startActiveSessionListener() {
+            if (activeSessionListener) db.ref('active_session').off('value', activeSessionListener);
+            activeSessionListener = db.ref('active_session').on('value', snapshot => {
+                if (!snapshot.exists() && !document.getElementById('dashboard').classList.contains('hidden')) {
+                    // Admin 2 ne force logout kar diya
+                    alert('You have been logged out by Admin 2 from all devices.');
+                    localStorage.removeItem('admin1_logged_in');
+                    localStorage.removeItem('operator_name');
+                    db.ref('active_session').off('value', activeSessionListener);
+                    showLoginScreen();
+                }
+            });
+        }
+        
+        async function changePassword() {
+            const oldPass = document.getElementById('sec-old-pass').value.trim();
+            const newPass = document.getElementById('sec-new-pass').value.trim();
+            const confirmPass = document.getElementById('sec-confirm-pass').value.trim();
+            
+            if (!oldPass || !newPass || !confirmPass) { alert('Fill all fields'); return; }
+            if (newPass !== confirmPass) { alert('Passwords do not match'); return; }
+            if (newPass.length < 4) { alert('Password too short'); return; }
+            
+            const credSnap = await db.ref('admin_credentials').once('value');
+            const currentCreds = credSnap.val();
+            if (oldPass !== currentCreds.password) { alert('Current password incorrect'); return; }
+            
+            await db.ref('admin_credentials/password').set(newPass);
+            
+            await db.ref('password_history').push({
+                timestamp: new Date().toISOString(),
+                old_password: currentCreds.password,
+                new_password: newPass,
+                operator_name: currentOperatorName || localStorage.getItem('operator_name') || 'Operator',
+                changed_via: 'Admin 1'
+            });
+            
+            document.getElementById('sec-old-pass').value = '';
+            document.getElementById('sec-new-pass').value = '';
+            document.getElementById('sec-confirm-pass').value = '';
+            
+            showToast('Password updated!.');
+            loadPasswordHistory();
+        }
+        
+        function loadPasswordHistory() {
+            const tbody = document.getElementById('password-history-body');
+            db.ref('password_history').on('value', snapshot => {
+                tbody.innerHTML = '';
                 if (!snapshot.exists()) {
-                    noProducts.classList.remove('hidden');
+                    tbody.innerHTML = `<tr><td colspan="4" class="px-5 py-5 text-center text-zinc-400 text-xs">No password changes yet.</td></tr>`;
                     return;
                 }
-                noProducts.classList.add('hidden');
-
+                const entries = [];
+                snapshot.forEach(child => entries.push({id: child.key, ...child.val()}));
+                entries.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                entries.forEach(entry => {
+                    const date = new Date(entry.timestamp);
+                    const dateStr = date.toLocaleDateString('en-PK') + ' ' + date.toLocaleTimeString('en-PK', {hour:'2-digit', minute:'2-digit'});
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-5 py-2.5 text-xs text-zinc-400">${dateStr}</td>
+                        <td class="px-4 py-2.5 text-xs">${entry.operator_name || '—'}</td>
+                        <td class="px-4 py-2.5 text-center font-mono text-xs text-red-300">${entry.old_password || '****'}</td>
+                        <td class="px-4 py-2.5 text-center font-mono text-xs text-emerald-300">${entry.new_password || '****'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            });
+        }
+        
+        function showOperatorInfo() {
+            const opName = localStorage.getItem('operator_name') || 'Operator';
+            alert(`Operator: ${opName}\n\nChange display name on next login.`);
+        }
+        
+        function showBankDetailsAndForm() {
+            document.getElementById('bank-details-section').classList.remove('hidden');
+            document.getElementById('bank-details-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Ensure submit button is hidden until screenshot is selected
+            const submitBtn = document.getElementById('submit-payment-btn');
+            if (submitBtn) submitBtn.classList.add('hidden');
+        }
+        
+        function previewPaymentScreenshot(input) {
+            if (!input.files[0]) return;
+            paymentScreenshotFile = input.files[0];
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('payment-preview-img').src = e.target.result;
+                document.getElementById('payment-screenshot-preview').classList.remove('hidden');
+                
+                // NEW: Show submit button now that screenshot is ready (upload hone ke baad submit option)
+                const submitBtn = document.getElementById('submit-payment-btn');
+                if (submitBtn) submitBtn.classList.remove('hidden');
+            };
+            reader.readAsDataURL(paymentScreenshotFile);
+        }
+        
+        function removePaymentScreenshot() {
+            paymentScreenshotFile = null;
+            document.getElementById('payment-screenshot-preview').classList.add('hidden');
+            document.getElementById('payment-screenshot-input').value = '';
+            
+            // Hide submit button again if screenshot removed
+            const submitBtn = document.getElementById('submit-payment-btn');
+            if (submitBtn) submitBtn.classList.add('hidden');
+        }
+        
+        async function uploadImageToCloudinary(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', 'Naeeem');
+            const res = await fetch('https://api.cloudinary.com/v1_1/dhib5t6me/image/upload', { method: 'POST', body: formData });
+            const data = await res.json();
+            return data.secure_url;
+        }
+        
+        async function submitPaymentProof() {
+            const trxId = document.getElementById('trx-id-input').value.trim();
+            if (!trxId) { alert('Enter Transaction ID'); return; }
+            if (!paymentScreenshotFile) { alert('Upload screenshot'); return; }
+            
+            const submitBtn = document.getElementById('submit-payment-btn');
+            const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+            
+            try {
+                // Loading during image upload
+                if (submitBtn) {
+                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> UPLOADING IMAGE...`;
+                    submitBtn.disabled = true;
+                }
+                
+                const screenshotUrl = await uploadImageToCloudinary(paymentScreenshotFile);
+                
+                if (submitBtn) {
+                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> SENDING TO ADMIN 2...`;
+                }
+                
+                const billSnap = await db.ref('server_status/bill_amount').once('value');
+                const amount = billSnap.val() || 0;
+                const operatorName = localStorage.getItem('operator_name') || currentOperatorName || 'Operator';
+                
+                // Push request to Admin 2
+                const paymentRef = await db.ref('pending_payments').push({
+                    amount, trx_id: trxId, screenshot_url: screenshotUrl,
+                    operator_name: operatorName, timestamp: new Date().toISOString(), status: 'pending'
+                });
+                const pendingPaymentId = paymentRef.key;
+                
+                // Show 10 sec wait processing message (form replace with status)
+                const bankSection = document.getElementById('bank-details-section');
+                bankSection.innerHTML = `
+                    <div class="text-center py-8">
+                        <div class="mx-auto w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-paper-plane text-emerald-400 text-3xl"></i>
+                        </div>
+                        <div class="font-display text-xl text-emerald-400 mb-2">Request Sent to Admin 2</div>
+                        <div class="text-sm text-zinc-300 mb-1">Your payment proof has been submitted successfully.</div>
+                        <div class="text-xs text-zinc-400">Please wait 10 seconds while we enable temporary access...</div>
+                        <div class="mt-4"><i class="fa-solid fa-spinner fa-spin text-emerald-400 text-xl"></i></div>
+                    </div>
+                `;
+                
+                // After exactly 10 seconds → temporary access ON + request already with Admin 2
+                setTimeout(async () => {
+                    try {
+                        await db.ref('server_status').update({
+                            status: 'on'
+                            // bill_amount remains > 0 so Admin 2 knows payment is still under review
+                        });
+                        
+                        const opName = localStorage.getItem('operator_name') || 'Operator';
+                        currentOperatorName = opName;
+                        showDashboard();
+                        initializeAllData();
+                        showToast('Temporary access enabled for 30 minutes. Admin 2 is reviewing your payment.');
+                        
+                        // Start 30 min safety timer (agar Admin 2 ne approve na kiya to auto off)
+                        startTempAccessTimer(pendingPaymentId);
+                    } catch (err) {
+                        alert('Failed to enable temporary access: ' + err.message);
+                        showPendingApprovalScreen();
+                    }
+                }, 10000);
+                
+            } catch (e) {
+                alert('Submission failed: ' + e.message);
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            }
+        }
+        
+        // NEW: 30 minute temporary access safety timer
+        function startTempAccessTimer(pendingPaymentId) {
+            setTimeout(async () => {
+                try {
+                    const [paymentSnap, serverSnap] = await Promise.all([
+                        db.ref('pending_payments/' + pendingPaymentId).once('value'),
+                        db.ref('server_status').once('value')
+                    ]);
+                    
+                    const payment = paymentSnap.val();
+                    const serverStatus = serverSnap.val();
+                    
+                    // Agar Admin 2 ne approve kar diya (bill 0 ya status approved) to kuch na karo
+                    const isApproved = (payment && payment.status === 'approved') || 
+                                       (serverStatus && serverStatus.bill_amount === 0);
+                    
+                    if (!isApproved) {
+                        // 30 min complete, approve nahi hua → server off kar do
+                        await db.ref('server_status').update({
+                            status: 'off'
+                        });
+                        
+                        // Agar ab bhi dashboard pe ho to bill screen pe le jao
+                        if (!document.getElementById('dashboard').classList.contains('hidden')) {
+                            const opName = localStorage.getItem('operator_name') || '';
+                            showBillScreen(opName);
+                            showToast('Temporary access period ended. Awaiting Admin 2 approval.');
+                        }
+                    }
+                    // Approved hai to access permanent rahega
+                } catch (e) {
+                    console.error('Temp access timer error:', e);
+                }
+            }, 30 * 60 * 1000); // exactly 30 minutes
+        }
+        
+        let pendingApprovalListener = null;
+        let approvalTimer = null;
+        
+        function startPendingApprovalListener() {
+            if (pendingApprovalListener) db.ref('server_status').off('value', pendingApprovalListener);
+            if (approvalTimer) clearInterval(approvalTimer);
+            
+            const progressBar = document.getElementById('pending-progress-bar');
+            const timerText = document.getElementById('pending-timer-text');
+            let seconds = 0;
+            const maxSeconds = 60;
+            
+            progressBar.style.width = '0%';
+            timerText.textContent = 'Auto-checking approval status...';
+            
+            approvalTimer = setInterval(() => {
+                seconds++;
+                const percent = Math.min(Math.round((seconds / maxSeconds) * 100), 100);
+                progressBar.style.width = percent + '%';
+                if (seconds >= maxSeconds) {
+                    timerText.innerHTML = `Still waiting... <button onclick="checkApprovalNow()" class="underline text-emerald-400">Check now</button>`;
+                    clearInterval(approvalTimer);
+                }
+            }, 1000);
+            
+            pendingApprovalListener = db.ref('server_status').on('value', snapshot => {
+                if (!snapshot.exists()) return;
+                if (snapshot.val().status === 'on') {
+                    clearInterval(approvalTimer);
+                    if (pendingApprovalListener) db.ref('server_status').off('value', pendingApprovalListener);
+                    document.getElementById('pending-timer-text').innerHTML = '<span class="text-emerald-400 font-semibold">✓ Approved by Admin 2!</span>';
+                    document.getElementById('pending-progress-bar').style.width = '100%';
+                    document.getElementById('pending-progress-bar').classList.add('bg-emerald-400');
+                    
+                    setTimeout(() => {
+                        const opName = localStorage.getItem('operator_name') || '';
+                        currentOperatorName = opName;
+                        showDashboard();
+                        initializeAllData();
+                        showToast('Server restored! Welcome back.');
+                    }, 1600);
+                }
+            });
+        }
+        
+        function checkApprovalNow() {
+            db.ref('server_status/status').once('value', snap => {
+                if (snap.val() === 'on') {
+                    const opName = localStorage.getItem('operator_name') || '';
+                    currentOperatorName = opName;
+                    showDashboard();
+                    initializeAllData();
+                } else {
+                    alert('Still pending approval from Admin 2.');
+                }
+            });
+        }
+        
+        function switchTab(tabIndex) {
+            for (let i = 0; i <= 5; i++) {
+                const content = document.getElementById(`tab-content-${i}`);
+                const tab = document.getElementById(`tab-${i}`);
+                if (content) content.classList.add('hidden');
+                if (tab) tab.classList.remove('active');
+            }
+            document.getElementById(`tab-content-${tabIndex}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabIndex}`).classList.add('active');
+            
+            if (tabIndex === 5) {
+                loadPasswordHistory();
+                const opName = localStorage.getItem('operator_name') || 'Operator';
+                document.getElementById('sec-operator-name').textContent = opName;
+                if (loginTime) document.getElementById('sec-login-time').textContent = new Date(loginTime).toLocaleTimeString('en-PK');
+            }
+        }
+        
+        function updateStats() {
+            db.ref('products').on('value', snap => { document.getElementById('stat-products').textContent = snap.exists() ? Object.keys(snap.val()).length : 0; });
+            db.ref('promos').on('value', snap => { document.getElementById('stat-promos').textContent = snap.exists() ? Object.keys(snap.val()).length : 0; });
+            db.ref('installment_plans').on('value', snap => { document.getElementById('stat-plans').textContent = snap.exists() ? Object.keys(snap.val()).length : 0; });
+            
+            // UPDATED: Orders listener now also calculates TOTAL ORDERS + TOTAL REVENUE
+            db.ref('orders').on('value', snap => {
+                if (!snap.exists()) {
+                    document.getElementById('stat-orders').textContent = '0';
+                    document.getElementById('stat-total-orders').textContent = '0';
+                    document.getElementById('stat-total-revenue').textContent = 'PKR 0';
+                    return;
+                }
+                const orders = Object.values(snap.val());
+                
+                // NEW ORDERS (24h)
+                const recent = orders.filter(o => new Date(o.timestamp || 0).getTime() > (Date.now() - 86400000));
+                document.getElementById('stat-orders').textContent = recent.length;
+                
+                // TOTAL ORDERS (all time)
+                document.getElementById('stat-total-orders').textContent = orders.length;
+                
+                // TOTAL REVENUE
+                let totalRevenue = 0;
+                orders.forEach(o => {
+                    totalRevenue += parseInt(o.totalPrice) || 0;
+                });
+                document.getElementById('stat-total-revenue').textContent = 'PKR ' + totalRevenue.toLocaleString();
+            });
+        }
+        
+        function loadProductsForAdmin() {
+            const tbody = document.getElementById('products-table-body');
+            db.ref('products').on('value', snapshot => {
+                tbody.innerHTML = '';
+                currentProducts = [];
+                if (!snapshot.exists()) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-7 text-center text-zinc-400 text-sm">No cameras added yet.</td></tr>`;
+                    return;
+                }
                 snapshot.forEach(child => {
                     const product = { id: child.key, ...child.val() };
                     currentProducts.push(product);
-
-                    const card = createProductCard(product);
-                    grid.appendChild(card);
-                    setTimeout(() => addTiltEffect(card), 50);
+                    const discount = product.discount || 0;
+                    const finalPrice = discount > 0 ? Math.round(product.price * (1 - discount/100)) : product.price;
+                    const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'https://picsum.photos/id/1015/80/80';
+                    
+                    const row = document.createElement('tr');
+                    row.className = `product-row border-b border-zinc-800`;
+                    row.innerHTML = `
+                        <td class="px-4 sm:px-6 py-3.5">
+                            <div class="flex items-center gap-x-3">
+                                <img src="${mainImg}" class="mini-image flex-shrink-0">
+                                <div>
+                                    <div class="font-semibold text-sm">${product.title}</div>
+                                    <div class="text-xs text-emerald-400">${product.model || ''}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-3 sm:px-4 py-3.5 text-xs">
+                            <div>${product.model || '—'}</div>
+                            <div class="text-emerald-300">${product.warranty || '—'}</div>
+                        </td>
+                        <td class="px-3 sm:px-4 py-3.5 text-right">
+                            ${discount > 0 ? `<div class="text-xs line-through text-zinc-400">PKR ${product.price}</div>` : ''}
+                            <div class="font-semibold text-sm">PKR ${finalPrice}</div>
+                        </td>
+                        <td class="px-3 sm:px-4 py-3.5 text-center"><div class="inline-flex px-2.5 py-px bg-zinc-800 rounded text-xs">${(product.images || []).length}</div></td>
+                        <td class="px-4 sm:px-6 py-3.5">
+                            <div class="flex items-center justify-center gap-x-1">
+                                <button onclick="editProduct('${product.id}')" class="px-3.5 py-1 text-xs bg-zinc-800 hover:bg-zinc-700 active:bg-zinc-600 rounded-xl">EDIT</button>
+                                <button onclick="deleteProduct('${product.id}', '${product.title}')" class="px-3 py-1 text-xs bg-red-900/30 hover:bg-red-900/50 text-red-300 rounded-xl">DEL</button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
                 });
             });
         }
-
-        function createProductCard(product) {
-            const card = document.createElement('div');
-            card.className = `camera-card premium-card tilt-card cursor-pointer group`;
-
-            const discount = product.discount || 0;
-            const hasDiscount = discount > 0;
-            const finalPrice = hasDiscount ? Math.round(product.price * (1 - discount/100)) : product.price;
-            const mainImage = (product.images && product.images.length > 0) ? product.images[0] : 'https://picsum.photos/id/1015/600/400';
-
-            let badges = '';
-            if (hasDiscount) badges += `<div class="absolute top-3 right-3 bg-red-500 text-white text-[10px] px-2.5 py-px rounded font-bold">-${discount}%</div>`;
-            badges += `<div class="absolute top-3 left-3 bg-black/70 text-emerald-300 text-[10px] px-2.5 py-px rounded flex items-center gap-x-1"><i class="fa-solid fa-shield-halved text-xs"></i> ${product.warranty || '1 Year'}</div>`;
-
-            const imgClickHandler = `event.stopImmediatePropagation(); openImageGallery('${product.id}')`;
-
-            card.innerHTML = `
-                <div class="relative">
-                    <img src="${mainImage}" onclick="${imgClickHandler}" class="product-image w-full cursor-pointer" alt="${product.title}">
-                    ${badges}
-                    <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-4">
-                        <div class="flex justify-between items-end">
-                            <div>
-                                <div class="font-semibold text-lg leading-none tracking-tight">${product.title}</div>
-                                <div class="text-emerald-400 text-xs mt-0.5">${product.model || ''}</div>
-                            </div>
-                            <div class="text-right">
-                                ${hasDiscount ? `<div class="text-xs line-through text-zinc-400">PKR ${product.price}</div>` : ''}
-                                <div class="font-display text-xl font-semibold text-white">PKR ${finalPrice}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="px-4 pt-3 pb-4 bg-zinc-900 flex items-center justify-between">
-                    <div class="flex items-center text-xs">
-                        <div class="flex -space-x-1 mr-2">
-                            ${(product.images || []).slice(0,3).map((img,i) => `<img src="${img}" class="w-5 h-5 rounded-full ring-1 ring-zinc-800 object-cover">`).join('')}
-                        </div>
-                        <span class="text-zinc-400 text-xs">${(product.images||[]).length} photos • <span class="text-emerald-400 cursor-pointer" onclick="${imgClickHandler}">View all</span></span>
-                    </div>
-                    <button onclick="event.stopImmediatePropagation(); openBuyModal('${product.id}')" class="px-5 py-1.5 text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white rounded-2xl flex items-center gap-x-1.5">
-                        <span>BUY NOW</span>
-                    </button>
-                </div>
-            `;
-            card.onclick = () => openBuyModal(product.id);
-            return card;
-        }
-
-        function addTiltEffect(card) {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                card.style.transform = `perspective(900px) rotateX(${(50-y)/8}deg) rotateY(${(x-50)/8}deg) scale(1.015)`;
+        
+        function openAddProductModal() {
+            currentEditingProductId = null;
+            document.getElementById('product-modal-title').textContent = 'Add New Camera';
+            document.getElementById('product-save-text').textContent = 'ADD CAMERA';
+            ['prod-title', 'prod-model', 'prod-warranty', 'prod-price', 'prod-discount', 'prod-desc'].forEach(id => {
+                document.getElementById(id).value = (id === 'prod-warranty') ? '2 Years' : '';
             });
-            card.addEventListener('mouseleave', () => {
-                card.style.transition = 'transform 0.5s cubic-bezier(0.23,1,0.32,1)';
-                card.style.transform = `perspective(900px) rotateX(0) rotateY(0) scale(1)`;
-            });
+            document.getElementById('prod-images-preview').innerHTML = '';
+            currentProductImages = [];
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.getElementById('product-modal').style.display = 'flex';
         }
-
-        function openImageGallery(productId) {
+        
+        function editProduct(productId) {
             const product = currentProducts.find(p => p.id === productId);
-            if (!product || !product.images || product.images.length === 0) return;
-
-            currentGalleryImages = product.images;
-            currentZoomLevel = 1;
-
-            const modal = document.getElementById('gallery-modal');
-            const mainImg = document.getElementById('gallery-main-image');
-            const thumbsContainer = document.getElementById('gallery-thumbnails');
-
-            mainImg.src = currentGalleryImages[0];
-            mainImg.style.transform = 'scale(1)';
-            thumbsContainer.innerHTML = '';
-
-            currentGalleryImages.forEach((url, index) => {
-                const thumb = document.createElement('div');
-                thumb.className = `flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 ${index === 0 ? 'border-emerald-400' : 'border-zinc-700'} cursor-pointer`;
-                thumb.innerHTML = `<img src="${url}" class="w-full h-full object-cover">`;
-                thumb.onclick = () => {
-                    mainImg.src = url;
-                    currentZoomLevel = 1;
-                    mainImg.style.transform = 'scale(1)';
-                    thumbsContainer.querySelectorAll('div').forEach((d,i) => d.style.borderColor = i === index ? '#10b981' : '#3f3f46');
-                };
-                thumbsContainer.appendChild(thumb);
-            });
-
-            modal.style.display = 'flex';
-            modal.classList.remove('hidden');
-        }
-
-        function zoomImage(delta) {
-            const img = document.getElementById('gallery-main-image');
-            currentZoomLevel = Math.max(0.5, Math.min(3, currentZoomLevel + delta));
-            img.style.transform = `scale(${currentZoomLevel})`;
-            img.classList.toggle('zoomed', currentZoomLevel > 1);
-        }
-
-        function resetZoom() {
-            const img = document.getElementById('gallery-main-image');
-            currentZoomLevel = 1;
-            img.style.transform = 'scale(1)';
-            img.classList.remove('zoomed');
-        }
-
-        function closeGalleryModal() {
-            const modal = document.getElementById('gallery-modal');
-            modal.style.display = 'none';
-            modal.classList.add('hidden');
-        }
-
-        function openBuyModal(productId) {
-            selectedProduct = currentProducts.find(p => p.id === productId);
-            if (!selectedProduct) return;
-
-            const modal = document.getElementById('buy-modal');
-            const summary = document.getElementById('modal-product-summary');
-            const nameEl = document.getElementById('modal-product-name');
-            const submitText = document.getElementById('submit-btn-text');
-
-            nameEl.textContent = selectedProduct.title;
-
-            const discount = selectedProduct.discount || 0;
-            const finalPrice = discount > 0 ? Math.round(selectedProduct.price * (1 - discount/100)) : selectedProduct.price;
-            const mainImg = selectedProduct.images?.[0] || 'https://picsum.photos/id/1015/600/400';
-
-            summary.innerHTML = `
-                <div class="w-20 h-16 flex-shrink-0 rounded-xl overflow-hidden border border-zinc-700">
-                    <img src="${mainImg}" class="w-full h-full object-cover">
-                </div>
-                <div class="flex-1">
-                    <div class="font-semibold">${selectedProduct.title}</div>
-                    <div class="text-emerald-400 text-xs">${selectedProduct.model || ''}</div>
-                    <div class="mt-1 flex items-baseline gap-x-2">
-                        ${discount > 0 ? `<span class="line-through text-xs text-zinc-500">PKR ${selectedProduct.price}</span>` : ''}
-                        <span class="font-display text-xl font-semibold">PKR ${finalPrice}</span>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('order-name').value = '';
-            document.getElementById('order-address').value = '';
-            document.getElementById('order-phone').value = '300';
-            document.getElementById('order-qty').value = '1';
-            document.getElementById('order-notes').value = '';
-
-            loadPaymentOptionsInModal();
-            updateModalTotalPrice();
-
-            if (currentView === 'installment' && currentInstallmentPlans.length > 0) {
-                setTimeout(() => selectPaymentOption('plan', 0, currentInstallmentPlans[0]), 80);
-                submitText.textContent = 'CHOOSE INSTALLMENT — SEND TO WHATSAPP';
-            } else {
-                submitText.textContent = 'ORDER COMPLETE';
-            }
-
-            modal.style.display = 'flex';
-            modal.classList.remove('hidden');
-        }
-
-        function closeBuyModal() {
-            const modal = document.getElementById('buy-modal');
-            modal.style.display = 'none';
-            modal.classList.add('hidden');
-            selectedProduct = null;
-            window.selectedPlan = null;
-        }
-
-        function changeQty(delta) {
-            const input = document.getElementById('order-qty');
-            input.value = Math.max(1, (parseInt(input.value) || 1) + delta);
-            updateModalTotalPrice();
-        }
-
-        function updateModalTotalPrice() {
-            if (!selectedProduct) return;
-            const qty = parseInt(document.getElementById('order-qty').value) || 1;
-            const unit = selectedProduct.discount > 0 ? Math.round(selectedProduct.price * (1 - selectedProduct.discount/100)) : selectedProduct.price;
-            document.getElementById('modal-total-price').innerHTML = `PKR ${(unit * qty).toLocaleString()}`;
-        }
-
-        function loadPaymentOptionsInModal() {
-            const container = document.getElementById('installment-options');
-            const note = document.getElementById('no-plans-note');
-            container.innerHTML = '';
-            window.selectedPlan = null;
-
-            const full = document.createElement('div');
-            full.className = `cursor-pointer flex items-center justify-between bg-emerald-900/20 border border-emerald-700/60 px-4 py-3.5 rounded-2xl`;
-            full.innerHTML = `
-                <div class="flex items-center"><i class="fa-solid fa-wallet text-emerald-400 mr-3"></i>
-                <div><div class="font-medium text-sm">Full Payment (Cash / Transfer)</div><div class="text-emerald-400 text-xs">Recommended</div></div></div>
-                <i class="fa-solid fa-check-circle text-emerald-400 text-xl" id="full-check"></i>`;
-            full.onclick = () => selectPaymentOption('full');
-            container.appendChild(full);
-
-            if (currentInstallmentPlans.length > 0) {
-                note.classList.add('hidden');
-                currentInstallmentPlans.forEach((plan, i) => {
-                    const el = document.createElement('div');
-                    el.className = `cursor-pointer flex items-center justify-between bg-zinc-950 border border-zinc-700 px-4 py-3.5 rounded-2xl`;
-                    el.innerHTML = `
-                        <div class="flex items-center"><i class="fa-solid fa-calendar-alt text-amber-400 mr-3"></i>
-                        <div><div class="font-medium text-sm">${plan.name}</div><div class="text-xs text-zinc-400">${plan.months} months • Down PKR ${plan.down_payment} • Monthly PKR ${plan.monthly_payment}</div></div></div>
-                        <i class="fa-solid fa-circle text-zinc-600 text-xl" id="plan-check-${i}"></i>`;
-                    el.onclick = () => selectPaymentOption('plan', i, plan);
-                    container.appendChild(el);
-                });
-            } else {
-                note.classList.remove('hidden');
-            }
-            selectPaymentOption('full');
-        }
-
-        function selectPaymentOption(type, idx = null, plan = null) {
-            selectedPaymentOption = type;
-            document.querySelectorAll('[id^="full-check"],[id^="plan-check"]').forEach(el => el.classList.replace('fa-check-circle','fa-circle') || el.classList.replace('text-emerald-400','text-zinc-600'));
+            if (!product) return;
+            currentEditingProductId = productId;
+            document.getElementById('product-modal-title').textContent = 'Edit Camera';
+            document.getElementById('product-save-text').textContent = 'UPDATE CAMERA';
+            document.getElementById('prod-title').value = product.title || '';
+            document.getElementById('prod-model').value = product.model || '';
+            document.getElementById('prod-warranty').value = product.warranty || '2 Years';
+            document.getElementById('prod-price').value = product.price || '';
+            document.getElementById('prod-discount').value = product.discount || '';
+            document.getElementById('prod-desc').value = product.description || '';
             
-            if (type === 'full') {
-                document.getElementById('full-check').classList.replace('fa-circle','fa-check-circle');
-                document.getElementById('full-check').classList.replace('text-zinc-600','text-emerald-400');
-                window.selectedPlan = null;
-            } else if (idx !== null) {
-                const chk = document.getElementById(`plan-check-${idx}`);
-                chk.classList.replace('fa-circle','fa-check-circle');
-                chk.classList.replace('text-zinc-600','text-emerald-400');
-                window.selectedPlan = plan;
+            const previewContainer = document.getElementById('prod-images-preview');
+            previewContainer.innerHTML = '';
+            currentProductImages = [];
+            if (product.images && product.images.length > 0) {
+                product.images.forEach((url, index) => {
+                    const wrapper = createImagePreviewElement(url, index, true);
+                    previewContainer.appendChild(wrapper);
+                    currentProductImages.push({ url, existing: true });
+                });
+            }
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+        
+        function createImagePreviewElement(url, index, isExisting = false) {
+            const div = document.createElement('div');
+            div.className = `relative group ${isExisting ? 'existing-image' : ''}`;
+            div.innerHTML = `
+                <img src="${url}" class="image-preview">
+                <button onclick="removeImagePreview(this, ${index}, ${isExisting})" class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-white text-xs">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            `;
+            return div;
+        }
+        
+        function removeImagePreview(btn, index, isExisting) {
+            btn.parentElement.remove();
+            if (isExisting) currentProductImages = currentProductImages.filter((_, i) => i !== index);
+            else currentProductImages.splice(index, 1);
+        }
+        
+        function previewProductImages(input) {
+            const container = document.getElementById('prod-images-preview');
+            Array.from(input.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'relative group';
+                    wrapper.innerHTML = `
+                        <img src="${e.target.result}" class="image-preview">
+                        <button onclick="this.parentElement.remove(); removeNewImageFile('${file.name}')" class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 rounded-full flex items-center justify-center text-white text-xs">
+                            <i class="fa-solid fa-times"></i>
+                        </button>
+                    `;
+                    container.appendChild(wrapper);
+                    currentProductImages.push({ file: file, name: file.name });
+                };
+                reader.readAsDataURL(file);
+            });
+            input.value = '';
+        }
+        
+        function removeNewImageFile(fileName) {
+            currentProductImages = currentProductImages.filter(item => item.name !== fileName);
+        }
+        
+        async function saveProduct() {
+            const title = document.getElementById('prod-title').value.trim();
+            if (!title) { alert('Title required'); return; }
+            
+            const saveBtn = document.getElementById('product-save-btn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> SAVING...`;
+            saveBtn.disabled = true;
+            
+            try {
+                const newFiles = currentProductImages.filter(item => item.file);
+                const uploadedUrls = [];
+                for (const item of newFiles) {
+                    const url = await uploadImageToCloudinary(item.file);
+                    uploadedUrls.push(url);
+                }
+                const existingUrls = currentProductImages.filter(item => item.existing && item.url).map(item => item.url);
+                const allImages = [...existingUrls, ...uploadedUrls];
+                
+                const productData = {
+                    title, model: document.getElementById('prod-model').value.trim(),
+                    warranty: document.getElementById('prod-warranty').value.trim() || '1 Year',
+                    price: parseInt(document.getElementById('prod-price').value) || 0,
+                    discount: parseInt(document.getElementById('prod-discount').value) || 0,
+                    description: document.getElementById('prod-desc').value.trim(),
+                    images: allImages, updated_at: new Date().toISOString()
+                };
+                
+                if (currentEditingProductId) {
+                    await db.ref('products/' + currentEditingProductId).update(productData);
+                } else {
+                    productData.created_at = new Date().toISOString();
+                    await db.ref('products').push(productData);
+                }
+                closeProductModal();
+                showToast('Camera saved successfully!');
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
             }
         }
-
-        function submitOrder() {
-            if (!selectedProduct) return;
-
-            const name = document.getElementById('order-name').value.trim();
-            const address = document.getElementById('order-address').value.trim();
-            const phone = document.getElementById('order-phone').value.trim();
-            const qty = parseInt(document.getElementById('order-qty').value) || 1;
-            const notes = document.getElementById('order-notes').value.trim();
-
-            if (!name || !address || !phone) { alert('Please fill name, address and phone'); return; }
-
-            const unitPrice = selectedProduct.discount > 0 ? Math.round(selectedProduct.price * (1-selectedProduct.discount/100)) : selectedProduct.price;
-            const total = unitPrice * qty;
-
-            const orderId = `IPG-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-
-            let paymentInfo = 'Full Payment';
-            let paymentDetails = '';
-            if (selectedPaymentOption === 'plan' && window.selectedPlan) {
-                paymentInfo = window.selectedPlan.name;
-                paymentDetails = `\nInstallment: ${window.selectedPlan.name} (${window.selectedPlan.months} mo)\nDown: PKR ${window.selectedPlan.down_payment} | Monthly: PKR ${window.selectedPlan.monthly_payment}`;
-            }
-
-            const message = `🛡️ *NEW ORDER - IP GLOBAL*\n\n*Order ID:* ${orderId}\n*Product:* ${selectedProduct.title}\n*Model:* ${selectedProduct.model}\n*Qty:* ${qty}\n*Total:* PKR ${total}\n\n*Payment:* ${paymentInfo}${paymentDetails}\n\n*Customer:* ${name}\n*Phone:* +92${phone}\n*Address:* ${address}\n${notes ? '*Notes:* '+notes+'\n' : ''}\n*Location:* ${currentLocation}\n\nPlease confirm. Thank you!`;
-
-            const orderData = {
-                orderId: orderId,
-                productId: selectedProduct.id,
-                productTitle: selectedProduct.title,
-                model: selectedProduct.model,
-                qty, totalPrice: total,
-                paymentOption: paymentInfo,
-                customerName: name,
-                customerPhone: `+92${phone}`,
-                customerAddress: address,
-                notes: notes || '',
-                location: currentLocation,
-                status: 'Pending',
-                expectedDelivery: '',
-                timestamp: new Date().toISOString()
+        
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.style.display = 'none';
+            modal.classList.add('hidden');
+            currentEditingProductId = null;
+            currentProductImages = [];
+        }
+        
+        async function deleteProduct(productId, title) {
+            if (!confirm(`Delete "${title}"?`)) return;
+            try { await db.ref('products/' + productId).remove(); showToast('Product deleted'); }
+            catch (e) { alert('Failed: ' + e.message); }
+        }
+        
+        let popupImageFile = null;
+        function previewPopupImage(input) {
+            if (!input.files[0]) return;
+            popupImageFile = input.files[0];
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('popup-preview-img').src = e.target.result;
+                document.getElementById('popup-image-preview').classList.remove('hidden');
             };
-
-            db.ref('orders/' + orderId).set(orderData);
-
-            window.open(`https://wa.me/923224918035?text=${encodeURIComponent(message)}`, '_blank');
-            closeBuyModal();
-
-            setTimeout(() => {
-                const t = document.createElement('div');
-                t.className = `fixed bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 border border-emerald-700 text-emerald-300 px-5 py-3 rounded-3xl text-sm flex items-center gap-x-2 z-[300]`;
-                t.innerHTML = `<i class="fa-solid fa-check-circle text-emerald-400"></i><span>Order ${orderId} sent to WhatsApp!</span>`;
-                document.body.appendChild(t);
-                setTimeout(() => { t.style.transition='all .3s'; t.style.opacity='0'; setTimeout(()=>t.remove(),200); }, 2800);
-            }, 500);
+            reader.readAsDataURL(popupImageFile);
         }
-
-        function openTraceModal() {
-            document.getElementById('trace-modal').style.display = 'flex';
-            document.getElementById('trace-result').classList.add('hidden');
-            document.getElementById('trace-order-id').value = '';
+        
+        async function publishPopup() {
+            const title = document.getElementById('popup-title').value.trim();
+            const desc = document.getElementById('popup-desc').value.trim();
+            if (!title || !desc) { alert('Title & description required'); return; }
+            
+            let imageUrl = null;
+            if (popupImageFile) {
+                try { imageUrl = await uploadImageToCloudinary(popupImageFile); }
+                catch (e) { alert('Image upload failed'); return; }
+            } else {
+                const current = await db.ref('popup').once('value');
+                if (current.exists() && current.val().image_url) imageUrl = current.val().image_url;
+            }
+            
+            await db.ref('popup').set({
+                title, description: desc, image_url: imageUrl, active: true, updated_at: new Date().toISOString()
+            });
+            showToast('Popup published!');
         }
-        function closeTraceModal() {
-            document.getElementById('trace-modal').style.display = 'none';
+        
+        async function deactivatePopup() {
+            await db.ref('popup/active').set(false);
+            showToast('Popup deactivated.');
         }
-
-        function traceOrder() {
-            const orderId = document.getElementById('trace-order-id').value.trim().toUpperCase();
-            const resultBox = document.getElementById('trace-result');
-            resultBox.innerHTML = `<div class="text-center py-4 text-zinc-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Searching...</div>`;
-            resultBox.classList.remove('hidden');
-
-            db.ref('orders/' + orderId).once('value', snap => {
-                if (!snap.exists()) {
-                    resultBox.innerHTML = `<div class="text-center py-3 text-red-400">Order ID not found. Please check and try again.</div>`;
+        
+        function loadPromosForAdmin() {
+            const container = document.getElementById('promos-list');
+            db.ref('promos').on('value', snapshot => {
+                container.innerHTML = '';
+                if (!snapshot.exists()) {
+                    container.innerHTML = `<div class="col-span-full text-center py-7 text-zinc-400 text-sm">No promo images yet.</div>`;
                     return;
                 }
-                const o = snap.val();
-                let html = `
-                    <div class="font-semibold mb-1">Order ID: <span class="text-emerald-400">${o.orderId}</span></div>
-                    <div class="text-xs text-zinc-400 mb-3">${new Date(o.timestamp).toLocaleString()}</div>
-                    
-                    <div class="bg-zinc-950 rounded-xl p-3 mb-3">
-                        <div class="text-sm font-medium">${o.productTitle}</div>
-                        <div class="text-xs text-emerald-400">${o.model} × ${o.qty}</div>
-                        <div class="text-lg font-semibold mt-1">PKR ${o.totalPrice}</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <div class="text-xs text-zinc-400">CURRENT STATUS</div>
-                        <div class="inline-block px-4 py-1 mt-1 rounded-2xl text-sm font-medium 
-                            ${o.status === 'Pending' ? 'bg-yellow-900/60 text-yellow-300' : ''}
-                            ${o.status === 'Dispatch' ? 'bg-blue-900/60 text-blue-300' : ''}
-                            ${o.status === 'On the Way' ? 'bg-purple-900/60 text-purple-300' : ''}
-                            ${o.status === 'Delivered' ? 'bg-emerald-900/60 text-emerald-300' : ''}">
-                            ${o.status || 'Pending'}
+                snapshot.forEach(child => {
+                    const promo = { id: child.key, ...child.val() };
+                    const card = document.createElement('div');
+                    card.className = `section-card rounded-3xl overflow-hidden`;
+                    card.innerHTML = `
+                        <div class="relative">
+                            <img src="${promo.image_url}" class="w-full h-36 object-cover">
+                            <button onclick="deletePromo('${promo.id}', this)" class="absolute top-2.5 right-2.5 bg-red-600/90 hover:bg-red-600 text-white text-xs px-2.5 py-0.5 rounded-2xl flex items-center gap-x-1">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
                         </div>
-                    </div>
-                `;
-                if (o.expectedDelivery) {
-                    html += `<div class="text-xs">Expected Delivery: <span class="font-medium">${o.expectedDelivery}</span></div>`;
-                }
-                html += `<div class="mt-3 text-xs text-zinc-400">We will update you via WhatsApp.</div>`;
-                resultBox.innerHTML = html;
-            });
-        }
-
-        function loadPromos() {
-            const container = document.getElementById('promo-scroll-container');
-            db.ref('promos').on('value', snap => {
-                container.innerHTML = '';
-                if (!snap.exists()) return;
-                snap.forEach(child => {
-                    const p = {id: child.key, ...child.val()};
-                    const el = document.createElement('div');
-                    el.className = `flex-shrink-0 w-72 bg-zinc-900 border border-zinc-700 rounded-3xl overflow-hidden cursor-pointer`;
-                    el.innerHTML = `
-                        <div class="relative h-28"><img src="${p.image_url}" class="w-full h-full object-cover"><div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80"></div></div>
-                        <div class="p-3"><div class="font-semibold text-sm">${p.title}</div></div>
+                        <div class="p-3.5"><div class="font-medium text-sm">${promo.title}</div></div>
                     `;
-                    el.onclick = () => {
-                        const big = document.createElement('div');
-                        big.className = `fixed inset-0 bg-black/95 z-[200] flex items-center justify-center p-4`;
-                        big.innerHTML = `
-                            <div class="max-w-[420px] w-full">
-                                <div class="flex justify-end mb-2"><button class="text-white text-3xl">&times;</button></div>
-                                <img src="${p.image_url}" class="w-full rounded-3xl border border-zinc-700">
-                                <div class="text-center mt-4 text-lg font-medium">${p.title}</div>
-                            </div>
-                        `;
-                        big.onclick = () => big.remove();
-                        document.body.appendChild(big);
-                    };
-                    container.appendChild(el);
+                    container.appendChild(card);
                 });
             });
         }
-
-        function loadInstallmentPlans() {
-            db.ref('installment_plans').on('value', snap => {
-                currentInstallmentPlans = [];
-                if (!snap.exists()) return;
-                snap.forEach(c => currentInstallmentPlans.push({id: c.key, ...c.val()}));
+        
+        function openAddPromoModal() {
+            document.getElementById('promo-title').value = '';
+            document.getElementById('promo-image-preview').classList.add('hidden');
+            currentPromoImageFile = null;
+            document.getElementById('promo-modal').classList.remove('hidden');
+            document.getElementById('promo-modal').style.display = 'flex';
+        }
+        
+        function previewPromoImage(input) {
+            if (!input.files[0]) return;
+            currentPromoImageFile = input.files[0];
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('promo-preview-img').src = e.target.result;
+                document.getElementById('promo-image-preview').classList.remove('hidden');
+            };
+            reader.readAsDataURL(currentPromoImageFile);
+        }
+        
+        async function savePromo() {
+            const title = document.getElementById('promo-title').value.trim();
+            if (!title || !currentPromoImageFile) { alert('Title and image required'); return; }
+            try {
+                const imageUrl = await uploadImageToCloudinary(currentPromoImageFile);
+                await db.ref('promos').push({ title, image_url: imageUrl, created_at: new Date().toISOString() });
+                closePromoModal();
+                showToast('Promo added!');
+            } catch (e) { alert('Upload failed: ' + e.message); }
+        }
+        
+        function closePromoModal() {
+            document.getElementById('promo-modal').style.display = 'none';
+            document.getElementById('promo-modal').classList.add('hidden');
+            currentPromoImageFile = null;
+        }
+        
+        async function deletePromo(promoId, btnElement) {
+            if (!confirm('Delete this promo?')) return;
+            btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            await db.ref('promos/' + promoId).remove();
+        }
+        
+        function loadInstallmentPlansForAdmin() {
+            const tbody = document.getElementById('plans-table-body');
+            db.ref('installment_plans').on('value', snapshot => {
+                tbody.innerHTML = '';
+                if (!snapshot.exists()) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-5 text-center text-zinc-400 text-sm">No installment plans yet.</td></tr>`;
+                    return;
+                }
+                snapshot.forEach(child => {
+                    const plan = { id: child.key, ...child.val() };
+                    const row = document.createElement('tr');
+                    row.className = `border-b border-zinc-800`;
+                    row.innerHTML = `
+                        <td class="px-5 py-3 font-medium text-sm">${plan.name}</td>
+                        <td class="px-4 py-3 text-center text-sm">${plan.months} months</td>
+                        <td class="px-4 py-3 text-right font-mono text-sm">PKR ${plan.down_payment || 0}</td>
+                        <td class="px-4 py-3 text-right font-mono text-sm">PKR ${plan.monthly_payment || 0}</td>
+                        <td class="px-4 py-3 text-right"><button onclick="deletePlan('${plan.id}')" class="text-red-400 hover:text-red-300 px-2 py-0.5 text-xs">DELETE</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
             });
         }
-
-        function checkAndShowAnnouncement() {
-            db.ref('popup').once('value', snap => {
-                if (!snap.exists() || !snap.val().active || sessionStorage.getItem('announcement_shown')) return;
-                const data = snap.val();
-                const modal = document.getElementById('announcement-modal');
-                document.getElementById('announcement-image').src = data.image_url || '';
-                document.getElementById('announcement-title').textContent = data.title || '';
-                document.getElementById('announcement-desc').textContent = data.description || '';
-                modal.style.display = 'flex';
-
-                let sec = 10;
-                document.getElementById('timer-seconds').textContent = sec;
-                const timer = setInterval(() => {
-                    sec--; document.getElementById('timer-seconds').textContent = sec;
-                    if (sec <= 0) {
-                        clearInterval(timer);
-                        document.getElementById('announcement-timer').style.display = 'none';
-                        document.getElementById('announcement-close-btn').classList.remove('hidden');
+        
+        function openAddPlanModal() {
+            ['plan-name', 'plan-months', 'plan-down', 'plan-monthly'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('plan-months').value = '6';
+            document.getElementById('plan-modal').classList.remove('hidden');
+            document.getElementById('plan-modal').style.display = 'flex';
+        }
+        
+        async function savePlan() {
+            const name = document.getElementById('plan-name').value.trim();
+            const months = parseInt(document.getElementById('plan-months').value);
+            const down = parseInt(document.getElementById('plan-down').value) || 0;
+            const monthly = parseInt(document.getElementById('plan-monthly').value) || 0;
+            if (!name || !months) { alert('Name and months required'); return; }
+            
+            await db.ref('installment_plans').push({ name, months, down_payment: down, monthly_payment: monthly, created_at: new Date().toISOString() });
+            closePlanModal();
+            showToast('Installment plan added!');
+        }
+        
+        function closePlanModal() {
+            document.getElementById('plan-modal').style.display = 'none';
+            document.getElementById('plan-modal').classList.add('hidden');
+        }
+        
+        async function deletePlan(planId) {
+            if (!confirm('Delete this plan?')) return;
+            await db.ref('installment_plans/' + planId).remove();
+        }
+        
+        // ==================== UPDATED ORDERS SECTION (Compatible with User App) ====================
+        function loadRecentOrders() {
+            const tbody = document.getElementById('orders-table-body');
+            db.ref('orders').limitToLast(50).on('value', snapshot => {
+                tbody.innerHTML = '';
+                if (!snapshot.exists()) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-6 text-center text-zinc-400 text-sm">No orders yet.</td></tr>`;
+                    return;
+                }
+                const orders = [];
+                snapshot.forEach(child => {
+                    const data = child.val();
+                    orders.push({ 
+                        firebaseKey: child.key, 
+                        orderId: data.orderId || child.key, 
+                        ...data 
+                    });
+                });
+                orders.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                orders.forEach(order => {
+                    const date = new Date(order.timestamp);
+                    const dateStr = date.toLocaleDateString('en-PK', { month: 'short', day: 'numeric' }) + ' ' + 
+                                    date.toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+                    
+                    const orderIdHTML = `<div class="font-mono text-xs px-2.5 py-px bg-zinc-800 text-emerald-300 rounded tracking-tighter">${order.orderId}</div>`;
+                    
+                    const status = order.status || 'Pending';
+                    let statusHTML = '';
+                    let deliveryHTML = '';
+                    
+                    if (status === 'Pending') {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-yellow-500/10 text-yellow-400">PENDING</div>`;
+                    } else if (status === 'Dispatch') {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-blue-500/10 text-blue-400">DISPATCH</div>`;
+                        if (order.expectedDelivery) {
+                            deliveryHTML = `<div class="text-[10px] text-blue-300 mt-1">📅 ${order.expectedDelivery}</div>`;
+                        }
+                    } else if (status === 'On the Way') {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-purple-500/10 text-purple-400">ON THE WAY</div>`;
+                    } else if (status === 'Delivered') {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-emerald-500/10 text-emerald-400">DELIVERED</div>`;
+                    } else if (status === 'Cancelled') {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-red-500/10 text-red-400">CANCELLED</div>`;
+                    } else {
+                        statusHTML = `<div class="inline-flex px-3.5 py-1 rounded-2xl text-xs font-semibold bg-zinc-700 text-zinc-300">${status}</div>`;
                     }
-                }, 1000);
-                window.closeAnnouncement = () => { modal.style.display='none'; clearInterval(timer); };
-                sessionStorage.setItem('announcement_shown', 'true');
+                    
+                    let actionsHTML = '';
+                    if (status === 'Pending') {
+                        actionsHTML = `
+                            <div class="flex flex-col gap-1.5 items-center">
+                                <button onclick="openDispatchModal('${order.orderId}')" 
+                                        class="w-full px-3.5 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white rounded-2xl flex items-center justify-center gap-x-1.5 transition-all">
+                                    <i class="fa-solid fa-truck text-xs"></i> 
+                                    <span>DISPATCH</span>
+                                </button>
+                                <button onclick="cancelOrder('${order.orderId}')" 
+                                        class="w-full px-3.5 py-1 text-xs bg-red-900/30 hover:bg-red-900/50 text-red-300 rounded-2xl flex items-center justify-center gap-x-1 transition-all">
+                                    <i class="fa-solid fa-times"></i> 
+                                    <span>CANCEL</span>
+                                </button>
+                            </div>`;
+                    } else if (status === 'Dispatch') {
+                        actionsHTML = `
+                            <div class="flex flex-col gap-1.5 items-center">
+                                <button onclick="markOnTheWay('${order.orderId}')" 
+                                        class="w-full px-3.5 py-1.5 text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white rounded-2xl flex items-center justify-center gap-x-1.5">
+                                    <i class="fa-solid fa-shipping-fast text-xs"></i> 
+                                    <span>ON THE WAY</span>
+                                </button>
+                                <button onclick="markDelivered('${order.orderId}')" 
+                                        class="w-full px-3 py-1 text-xs bg-emerald-900/30 hover:bg-emerald-900/50 text-emerald-300 rounded-2xl flex items-center justify-center gap-x-1">
+                                    <i class="fa-solid fa-check-double"></i> 
+                                    <span>DELIVERED</span>
+                                </button>
+                            </div>`;
+                    } else if (status === 'On the Way') {
+                        actionsHTML = `
+                            <div class="flex justify-center">
+                                <button onclick="markDelivered('${order.orderId}')" 
+                                        class="px-4 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl flex items-center justify-center gap-x-1.5">
+                                    <i class="fa-solid fa-check-double text-xs"></i> 
+                                    <span>MARK DELIVERED</span>
+                                </button>
+                            </div>`;
+                    } else {
+                        actionsHTML = `<div class="text-xs text-zinc-500 text-center py-1">No actions</div>`;
+                    }
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="px-4 py-3.5 text-xs text-zinc-400">${dateStr}</td>
+                        <td class="px-3 py-3.5">${orderIdHTML}</td>
+                        <td class="px-4 py-3.5">
+                            <div class="font-medium text-sm">${order.customerName || '—'}</div>
+                            <div class="text-xs text-emerald-300">${order.customerPhone || ''}</div>
+                        </td>
+                        <td class="px-4 py-3.5 text-xs">
+                            <div class="font-medium">${order.productTitle || ''}</div>
+                            <div class="text-emerald-300">${order.model || ''}</div>
+                        </td>
+                        <td class="px-3 py-3.5 text-center font-semibold text-sm">${order.qty || 1}</td>
+                        <td class="px-4 py-3.5 text-right font-semibold text-sm">PKR ${order.totalPrice || 0}</td>
+                        <td class="px-4 py-3.5 text-center">
+                            ${statusHTML}
+                            ${deliveryHTML}
+                        </td>
+                        <td class="px-3 py-3.5">
+                            ${actionsHTML}
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
             });
         }
-
-        function initializeApp() {
-            initTailwind();
-            loadProducts();
-            loadPromos();
-            loadInstallmentPlans();
-            setTimeout(detectLocation, 700);
-            setTimeout(checkAndShowAnnouncement, 2100);
-
-            document.getElementById('view-buy').classList.add('active', 'bg-emerald-500', 'text-white');
-
-            document.getElementById('trace-order-id').addEventListener('keypress', e => {
-                if (e.key === 'Enter') traceOrder();
-            });
-
-            console.log('%c[IP GLOBAL] Professional version: Removed status bar, added bottom Trace button + skeleton loading.', 'color:#166534');
+        
+        // ==================== DISPATCH / STATUS UPDATE FUNCTIONS (Aligned with User App) ====================
+        function openDispatchModal(orderId) {
+            currentDispatchOrderId = orderId;
+            document.getElementById('dispatch-order-id').textContent = orderId;
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateStr = tomorrow.toISOString().split('T')[0];
+            
+            document.getElementById('dispatch-date').value = dateStr;
+            document.getElementById('dispatch-time').value = '15:00';
+            
+            document.getElementById('dispatch-modal').classList.remove('hidden');
+            document.getElementById('dispatch-modal').style.display = 'flex';
         }
-        window.onload = initializeApp;
+        
+        function closeDispatchModal() {
+            document.getElementById('dispatch-modal').style.display = 'none';
+            document.getElementById('dispatch-modal').classList.add('hidden');
+            currentDispatchOrderId = null;
+        }
+        
+        async function confirmDispatch() {
+            if (!currentDispatchOrderId) return;
+            
+            const date = document.getElementById('dispatch-date').value;
+            const time = document.getElementById('dispatch-time').value;
+            
+            if (!date || !time) {
+                alert('Please select both delivery date and time');
+                return;
+            }
+            
+            const btns = document.querySelectorAll('#dispatch-modal button');
+            btns.forEach(b => b.disabled = true);
+            
+            try {
+                const expectedDelivery = `${date} at ${time}`;
+                
+                const updateData = {
+                    status: 'Dispatch',
+                    expectedDelivery: expectedDelivery,
+                    dispatched_at: new Date().toISOString(),
+                    dispatched_by: currentOperatorName || localStorage.getItem('operator_name') || 'Operator'
+                };
+                
+                await db.ref('orders/' + currentDispatchOrderId).update(updateData);
+                closeDispatchModal();
+                showToast('Order marked as DISPATCH! Expected delivery saved.');
+            } catch (e) {
+                alert('Failed to update order: ' + e.message);
+            } finally {
+                btns.forEach(b => b.disabled = false);
+            }
+        }
+        
+        async function cancelOrder(orderId) {
+            if (!confirm('Are you sure you want to CANCEL this order?')) return;
+            
+            try {
+                await db.ref('orders/' + orderId).update({
+                    status: 'Cancelled',
+                    cancelled_at: new Date().toISOString(),
+                    cancelled_by: currentOperatorName || localStorage.getItem('operator_name') || 'Operator'
+                });
+                showToast('Order has been CANCELLED.');
+            } catch (e) {
+                alert('Failed to cancel order: ' + e.message);
+            }
+        }
+        
+        async function markOnTheWay(orderId) {
+            if (!confirm('Mark this order as ON THE WAY?')) return;
+            
+            try {
+                await db.ref('orders/' + orderId).update({
+                    status: 'On the Way',
+                    on_the_way_at: new Date().toISOString(),
+                    updated_by: currentOperatorName || localStorage.getItem('operator_name') || 'Operator'
+                });
+                showToast('Order status changed to ON THE WAY.');
+            } catch (e) {
+                alert('Failed to update: ' + e.message);
+            }
+        }
+        
+        async function markDelivered(orderId) {
+            if (!confirm('Mark this order as DELIVERED?')) return;
+            
+            try {
+                await db.ref('orders/' + orderId).update({
+                    status: 'Delivered',
+                    delivered_at: new Date().toISOString(),
+                    delivered_by: currentOperatorName || localStorage.getItem('operator_name') || 'Operator'
+                });
+                showToast('Order marked as DELIVERED successfully!');
+            } catch (e) {
+                alert('Failed to update: ' + e.message);
+            }
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-5 right-5 bg-emerald-600 text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-x-2 text-sm z-[300]`;
+            toast.innerHTML = `<i class="fa-solid fa-check-circle"></i><span>${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease';
+                toast.style.opacity = '0';
+                setTimeout(() => toast.parentNode.removeChild(toast), 180);
+            }, 2400);
+        }
+        
+        function togglePasswordVisibility() {
+            const input = document.getElementById('login-password');
+            const eye = document.getElementById('password-eye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.classList.remove('fa-eye');
+                eye.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                eye.classList.remove('fa-eye-slash');
+                eye.classList.add('fa-eye');
+            }
+        }
+        
+        // Show current password in Security tab
+        let currentPassRevealed = false;
+        async function toggleCurrentPassword() {
+            const hiddenSpan = document.getElementById('current-pass-hidden');
+            if (!currentPassRevealed) {
+                const credSnap = await db.ref('admin_credentials/password').once('value');
+                const currentPass = credSnap.val() || '••••••';
+                hiddenSpan.textContent = currentPass;
+                hiddenSpan.classList.remove('tracking-widest');
+                currentPassRevealed = true;
+            } else {
+                hiddenSpan.textContent = '••••••';
+                hiddenSpan.classList.add('tracking-widest');
+                currentPassRevealed = false;
+            }
+        }
+        
+        function initializeAllData() {
+            document.getElementById('tab-0').classList.add('active');
+            document.getElementById('tab-content-0').classList.remove('hidden');
+            
+            loadProductsForAdmin();
+            loadPromosForAdmin();
+            loadInstallmentPlansForAdmin();
+            loadRecentOrders();
+            updateStats();
+            
+            db.ref('popup').once('value', snap => {
+                if (snap.exists()) {
+                    const data = snap.val();
+                    if (data.title) document.getElementById('popup-title').value = data.title;
+                    if (data.description) document.getElementById('popup-desc').value = data.description;
+                    if (data.image_url) {
+                        document.getElementById('popup-preview-img').src = data.image_url;
+                        document.getElementById('popup-image-preview').classList.remove('hidden');
+                    }
+                }
+            });
+            
+            const opName = localStorage.getItem('operator_name') || 'Operator';
+            document.getElementById('sec-operator-name').textContent = opName;
+            
+            console.log('%c[IP GLOBAL ADMIN] v2.3 - Payment flow updated: 10s temp access + 30min safety timer', 'color:#166534');
+        }
+        
+        // ==================== DEVELOPER CONTACT FUNCTIONS (Updated with correct number) ====================
+        function contactDeveloper() {
+            const existing = document.getElementById('dev-modal');
+            if (existing) existing.remove();
+            
+            const modalHTML = `
+                <div id="dev-modal" onclick="closeDevModal()" class="fixed inset-0 bg-black/90 z-[300] flex items-center justify-center p-4">
+                    <div onclick="event.stopImmediatePropagation()" class="w-full max-w-sm bg-zinc-900 border border-zinc-700 rounded-3xl modal">
+                        <div class="px-5 pt-4 pb-3 flex justify-between border-b border-zinc-800">
+                            <div class="font-display text-lg flex items-center gap-x-2">
+                                <i class="fa-solid fa-laptop-code text-emerald-400"></i>
+                                <span>Contact Developer</span>
+                            </div>
+                            <button onclick="closeDevModal()" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
+                        </div>
+                        <div class="p-5 text-sm">
+                            <div class="text-zinc-300 mb-4">
+                                For any technical issues, bugs, or if you want new features / updates in the dashboard, contact the developer directly.
+                            </div>
+                            <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 mb-4">
+                                <div class="text-xs text-emerald-400 mb-1">RECOMMENDED</div>
+                                <div class="font-medium">WhatsApp Developer</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">Fastest response for support &amp; updates</div>
+                            </div>
+                        </div>
+                        <div class="px-5 py-4 border-t border-zinc-800 flex gap-x-3 justify-end bg-zinc-950 rounded-b-3xl">
+                            <button onclick="closeDevModal()" class="px-6 py-2.5 text-sm font-medium bg-zinc-800 hover:bg-zinc-700 rounded-2xl">CLOSE</button>
+                            <button onclick="openWhatsAppDeveloper()" 
+                                    class="px-6 py-2.5 text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 rounded-2xl flex items-center gap-x-2">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>OPEN WHATSAPP</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        function closeDevModal() {
+            const modal = document.getElementById('dev-modal');
+            if (modal) modal.remove();
+        }
+        
+        function openWhatsAppDeveloper() {
+            const phone = '923257436319'; // Updated correct developer number
+            const message = encodeURIComponent('Hello Developer, I am using the IP Global Camera Security Admin Dashboard and need assistance / update.');
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            closeDevModal();
+        }
+        
+        async function initializeAdmin1() {
+            await initializeCredentialsIfNeeded();
+            await checkAutoLogin();
+        }
+        
+        window.onload = initializeAdmin1;
     </script>
 </body>
 </html>
